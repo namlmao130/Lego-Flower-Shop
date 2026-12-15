@@ -171,7 +171,7 @@
                         <div class="list-group-item px-0 py-3 d-flex align-items-center justify-content-between gap-3 border-bottom" style="border-color: rgba(33, 36, 61, 0.06) !important;">
                             <div class="d-flex align-items-center gap-3">
                                 {% if item.product_image %}
-                                <img src="{{ url_for('static', filename='uploads/' + item.product_image) }}" alt="{{ item.product_name }}"
+                                <img src="{{ thumb_url(item.product_image, 160) }}" alt="{{ item.product_name }}"
                                      style="width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06);">
                                 {% else %}
                                 <div class="d-flex align-items-center justify-content-center bg-light text-muted"

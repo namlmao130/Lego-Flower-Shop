@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Trang chủ - My Shop{% endblock %}
+{% block title %}Lego Flower - Tiệm hoa Lego giữ mãi không tàn{% endblock %}
 
 {% block content %}
 <div class="hero-box mb-5">
@@ -41,7 +41,7 @@
                     <a class="hero-card" data-hidx="{{ loop.index0 }}"
                         href="{{ url_for('product_detail', product_id=product.id) }}">
                         {% if product.thumbnail %}
-                        <img src="{{ url_for('static', filename='uploads/' + product.thumbnail) }}"
+                        <img src="{{ thumb_url(product.thumbnail, 480) }}"
                             alt="{{ product.name }}" loading="{{ 'eager' if loop.index0 <= 1 else 'lazy' }}"
                             decoding="async" width="240" height="340">
                         {% else %}
@@ -586,5 +586,5 @@
 {% endblock %}
 
 {% block page_scripts %}
-<script src="{{ url_for('static', filename='js/components/product-search.js') }}?v=1.0" defer></script>
+<script src="{{ url_for('static', filename='js/components/product-search.js') }}" defer></script>
 {% endblock %}

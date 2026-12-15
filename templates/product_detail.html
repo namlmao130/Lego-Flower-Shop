@@ -1,5 +1,8 @@
 {% extends "base.html" %}
-{% block title %}{{ product.name }} - My Shop{% endblock %}
+{% block title %}{{ product.name }} - Lego Flower{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block meta_description %}{{ product.name }}: {{ "{:,.0f}".format(product.price) }} đ. {{ (product.description or 'Hoa Lego lắp ráp thủ công, giữ mãi không tàn.')|striptags|truncate(140) }}{% endblock %}
+{% block og_image %}{% if product.thumbnail %}{{ request.url_root.rstrip('/') }}{{ thumb_url(product.thumbnail, 800) }}{% else %}{{ url_for('static', filename='images/logo.png', _external=True) }}{% endif %}{% endblock %}
 
 {% block content %}
 <a href="{{ url_for('products') }}"
@@ -20,14 +23,14 @@
                         <source src="{{ url_for('static', filename='uploads/' + m.filename) }}">
                     </video>
                     {% else %}
-                    <img src="{{ url_for('static', filename='uploads/' + m.filename) }}"
+                    <img src="{{ thumb_url(m.filename, 800) }}" srcset="{{ thumb_url(m.filename, 480) }} 480w, {{ thumb_url(m.filename, 800) }} 800w, {{ thumb_url(m.filename, 1200) }} 1200w" sizes="(min-width: 768px) 50vw, 100vw"
                         class="d-block w-100 product-detail-media" alt="{{ product.name }}">
                     {% endif %}
                 </div>
                 {% endfor %}
                 {% elif product.image %}
                 <div class="carousel-item active">
-                    <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                    <img src="{{ thumb_url(product.image, 800) }}" srcset="{{ thumb_url(product.image, 480) }} 480w, {{ thumb_url(product.image, 800) }} 800w, {{ thumb_url(product.image, 1200) }} 1200w" sizes="(min-width: 768px) 50vw, 100vw"
                         class="d-block w-100 product-detail-media" alt="{{ product.name }}">
                 </div>
                 {% else %}
@@ -292,9 +295,10 @@
             {% for r in related_products %}
             <div class="col">
                 <a href="{{ url_for('product_detail', product_id=r.id) }}" class="text-decoration-none text-reset">
-                    <div class="card h-100 shadow-sm">
+                    <div class="card h-100 shadow-sm{% if r.stock <= 0 %} is-sold-out{% endif %}">
+                {% if r.stock <= 0 %}<span class="stock-out-badge">Hết hàng</span>{% endif %}
                         {% if r.thumbnail %}
-                        <img src="{{ url_for('static', filename='uploads/' + r.thumbnail) }}"
+                        <img src="{{ thumb_url(r.thumbnail, 480) }}" srcset="{{ thumb_url(r.thumbnail, 320) }} 320w, {{ thumb_url(r.thumbnail, 480) }} 480w, {{ thumb_url(r.thumbnail, 800) }} 800w" sizes="(min-width: 992px) 25vw, (min-width: 768px) 33vw, 50vw"
                             class="card-img-top product-card-image" alt="{{ r.name }}" loading="lazy" decoding="async">
                         {% else %}
                         <div

@@ -1,14 +1,13 @@
 """Routes / admin products."""
 
 import math
-import os
 
-from flask import current_app as app
 from flask import flash, jsonify, redirect, render_template, request, url_for
 
 from app.extensions import db
 from app.models import Category, Product, ProductMedia, Review
 from app.security import admin_required
+from app.services import media_service
 from app.services.catalog_service import get_cached_categories
 from app.services.image_service import save_media_files
 
@@ -117,14 +116,28 @@ def admin_edit_product(product_id):
     return render_template("admin/edit_product.html", product=product, categories=categories)
 
 
+def _media_files(product):
+    files = [m.filename for m in product.media]
+    if product.image:
+        files.append(product.image)
+    return files
+
+
+def _delete_product(product):
+    """Xóa sản phẩm rồi dọn file ảnh/video không còn sản phẩm hay đơn hàng nào dùng."""
+    files = _media_files(product)
+    db.session.delete(product)
+    for filename in files:
+        media_service.remove_if_unused(filename)
+
+
 @admin_required
 def admin_delete_media(media_id):
     media = ProductMedia.query.get_or_404(media_id)
     product_id = media.product_id
-    filepath = os.path.join(app.config["UPLOAD_FOLDER"], media.filename)
-    if os.path.exists(filepath):
-        os.remove(filepath)
+    filename = media.filename
     db.session.delete(media)
+    media_service.remove_if_unused(filename)
     db.session.commit()
     flash("Đã xóa ảnh/video!", "success")
     return redirect(url_for("admin_edit_product", product_id=product_id))
@@ -144,26 +157,7 @@ def admin_delete_review(review_id):
 @admin_required
 def admin_delete_product(product_id):
     product = Product.query.get_or_404(product_id)
-
-    # 1. Xóa toàn bộ file ảnh / video liên quan trong thư mục static/uploads
-    for m in product.media:
-        filepath = os.path.join(app.config["UPLOAD_FOLDER"], m.filename)
-        if os.path.exists(filepath):
-            try:
-                os.remove(filepath)
-            except OSError:
-                pass
-
-    if product.image:
-        old_filepath = os.path.join(app.config["UPLOAD_FOLDER"], product.image)
-        if os.path.exists(old_filepath):
-            try:
-                os.remove(old_filepath)
-            except OSError:
-                pass
-
-    # 2. Xóa bản ghi trong database
-    db.session.delete(product)
+    _delete_product(product)
     db.session.commit()
     flash("Đã xóa sản phẩm thành công!", "success")
     return redirect(url_for("admin_dashboard"))
@@ -176,35 +170,12 @@ def admin_delete_multiple():
         flash("Chưa chọn sản phẩm nào để xóa!", "error")
         return redirect(url_for("admin_dashboard"))
 
-    deleted_count = 0
-    for pid in product_ids:
-        try:
-            product = Product.query.get(int(pid))
-            if product:
-                # Xóa toàn bộ file ảnh / video liên quan trong thư mục static/uploads
-                for m in product.media:
-                    filepath = os.path.join(app.config["UPLOAD_FOLDER"], m.filename)
-                    if os.path.exists(filepath):
-                        try:
-                            os.remove(filepath)
-                        except OSError:
-                            pass
-
-                if product.image:
-                    old_filepath = os.path.join(app.config["UPLOAD_FOLDER"], product.image)
-                    if os.path.exists(old_filepath):
-                        try:
-                            os.remove(old_filepath)
-                        except OSError:
-                            pass
-
-                db.session.delete(product)
-                deleted_count += 1
-        except Exception as e:
-            print(f"Lỗi khi xóa sản phẩm {pid}: {e}")
-
+    ids = [int(pid) for pid in product_ids if str(pid).isdigit()]
+    products = Product.query.filter(Product.id.in_(ids)).all() if ids else []
+    for product in products:
+        _delete_product(product)
     db.session.commit()
-    flash(f"Đã xóa thành công {deleted_count} sản phẩm!", "success")
+    flash(f"Đã xóa thành công {len(products)} sản phẩm!", "success")
     return redirect(url_for("admin_dashboard"))
 
 

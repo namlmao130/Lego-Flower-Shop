@@ -17,7 +17,7 @@
                             {% if m.media_type == 'video' %}
                             <video onclick="openMediaPreview('{{ url_for('static', filename='uploads/' + m.filename) }}', 'video')" aria-label="Xem video"><source src="{{ url_for('static', filename='uploads/' + m.filename) }}"></video>
                             {% else %}
-                            <img src="{{ url_for('static', filename='uploads/' + m.filename) }}" alt="Ảnh sản phẩm" onclick="openMediaPreview('{{ url_for('static', filename='uploads/' + m.filename) }}', 'image')">
+                            <img src="{{ thumb_url(m.filename, 320) }}" alt="Ảnh sản phẩm" onclick="openMediaPreview('{{ url_for('static', filename='uploads/' + m.filename) }}', 'image')">
                             {% endif %}
                             <form method="POST" action="{{ url_for('admin_delete_media', media_id=m.id) }}" onsubmit="return confirm('Xóa ảnh/video này?');" class="position-absolute top-0 end-0 m-1">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -26,7 +26,7 @@
                         </div>
                         {% endfor %}
                     {% elif product.image %}
-                    <div class="admin-media-item"><img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="Ảnh sản phẩm" onclick="openMediaPreview('{{ url_for('static', filename='uploads/' + product.image) }}', 'image')"></div>
+                    <div class="admin-media-item"><img src="{{ thumb_url(product.image, 320) }}" alt="Ảnh sản phẩm" onclick="openMediaPreview('{{ url_for('static', filename='uploads/' + product.image) }}', 'image')"></div>
                     {% endif %}
                 </div>
                 <p class="small text-muted mt-3 mb-0">Bấm vào ảnh hoặc video để xem kích thước lớn.</p>

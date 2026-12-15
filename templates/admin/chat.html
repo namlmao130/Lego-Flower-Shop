@@ -3,7 +3,7 @@
 {% block page_title %}Hộp thư khách hàng{% endblock %}
 {% block page_description %}<p>Phản hồi tư vấn và theo dõi các cuộc trò chuyện đang chờ.</p>{% endblock %}
 {% block head_extra %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/chat-images.css') }}?v=1.1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat-images.css') }}">
 <style>
     .admin-chat-content {
         padding-top: 18px;
@@ -413,7 +413,7 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/chat-images.js') }}?v=1.1"></script>
+<script src="{{ url_for('static', filename='js/chat-images.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         let activeSessionId = null;

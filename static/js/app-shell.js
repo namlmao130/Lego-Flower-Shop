@@ -589,6 +589,8 @@ if (userMenuBtn && userMenu) {
 
     // ID hội thoại được ràng buộc với session đã ký ở server.
     const chatSessionId = chatWidget.dataset.chatSessionId;
+    // Khách chưa từng mở chat: không tải lịch sử, không hỏi server định kỳ.
+    let chatActive = chatWidget.dataset.chatActive === '1';
 
     const STORAGE_KEY = STORAGE_PREFIX + chatSessionId;
 
@@ -606,6 +608,11 @@ if (userMenuBtn && userMenu) {
             if (customerUnreadBadge) customerUnreadBadge.classList.add('d-none');
             setTimeout(() => chatInput && chatInput.focus(), 250);
             scrollChatToBottom();
+            if (!chatActive) {
+                chatActive = true;
+                loadChatHistory().finally(() => schedulePoll());
+                return;
+            }
             requestPollNow();
         } else {
             chatWindow.classList.remove('open');
@@ -785,7 +792,7 @@ if (userMenuBtn && userMenu) {
     function schedulePoll(delay = null) {
         if (_pollTimer) clearTimeout(_pollTimer);
         _pollTimer = null;
-        if (document.hidden) return;
+        if (document.hidden || !chatActive) return;
         const nextDelay = delay ?? (isOpen ? _pollDelay : POLL_CLOSED);
         _pollTimer = setTimeout(adaptivePoll, nextDelay);
     }
@@ -996,11 +1003,13 @@ if (userMenuBtn && userMenu) {
     }
 
     // Tải lịch sử xong mới bật polling để không tạo hai request song song lúc mở trang.
-    _chatHistoryPromise = loadChatHistory();
-    _chatHistoryPromise.finally(() => {
-        _chatHistoryPromise = null;
-        schedulePoll();
-    });
+    if (chatActive) {
+        _chatHistoryPromise = loadChatHistory();
+        _chatHistoryPromise.finally(() => {
+            _chatHistoryPromise = null;
+            schedulePoll();
+        });
+    }
 
     // Khôi phục trạng thái mở chat từ sessionStorage nếu trước đó đang mở
     if (sessionStorage.getItem(STATE_KEY) === '1') {

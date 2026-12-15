@@ -6,7 +6,17 @@
     <script src="{{ url_for('static', filename='js/csrf.js') }}"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Shop Online{% endblock %}</title>
+    <title>{% block title %}Lego Flower - Tiệm hoa Lego{% endblock %}</title>
+    {% set meta_description_text %}{% block meta_description %}Tiệm hoa Lego: hoa bó, hoa chậu và quà tặng lắp ráp từ Lego, giữ mãi không tàn. Đặt hàng online, giao tận nơi.{% endblock %}{% endset %}
+    <meta name="description" content="{{ meta_description_text|trim }}">
+    <meta name="theme-color" content="#21243D">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <meta property="og:site_name" content="Lego Flower">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:title" content="{{ self.title()|trim }}">
+    <meta property="og:description" content="{{ meta_description_text|trim }}">
+    <meta property="og:url" content="{{ request.base_url }}">
+    <meta property="og:image" content="{% block og_image %}{{ url_for('static', filename='images/logo.png', _external=True) }}{% endblock %}">
     <!-- Resource hints: cho phép trình duyệt mở kết nối sớm tới CDN & Google Fonts -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
@@ -20,10 +30,10 @@
     <noscript><link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese,latin-ext,latin"
         rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=1.7">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}?v=1.1">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/app-shell.css') }}?v=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat-images.css') }}?v=1.1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/design-system.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app-shell.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat-images.css') }}">
     {% block head_extra %}{% endblock %}
 </head>
 
@@ -55,8 +65,8 @@
     {% include "components/confirm_modal.html" %}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="{{ url_for('static', filename='js/chat-images.js') }}?v=1.1" defer></script>
-    <script src="{{ url_for('static', filename='js/app-shell.js') }}?v=1.1" defer></script>
+    <script src="{{ url_for('static', filename='js/chat-images.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/app-shell.js') }}" defer></script>
 
     {% include "components/cart_toast.html" %}
 

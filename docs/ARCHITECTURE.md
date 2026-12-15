@@ -83,3 +83,12 @@ Render Free không có persistent disk: ảnh upload mới có thể mất khi r
 Ảnh đã nằm trong repository được đóng gói lại trong image. Database Free đã tạo
 có hạn dùng tới 08/11/2026; cần nâng cấp hoặc chuyển nhà cung cấp trước ngày đó
 nếu sử dụng lâu dài. PostgreSQL không lưu nội dung file ảnh/video.
+
+## Ảnh tải lên và ảnh thu nhỏ
+
+- Ảnh admin/khách tải lên được lưu vào `static/uploads` **và** một bản trong bảng `stored_media`.
+  Render Free xóa đĩa mỗi lần deploy; route `/static/uploads/<file>` tự lấy lại file từ DB khi thiếu.
+  File lớn hơn 8 MB (thường là video) chỉ nằm trên đĩa.
+- `/img/<rộng>/<file>` trả ảnh WebP thu nhỏ (160, 320, 480, 800, 1200 px), tạo một lần rồi giữ trong
+  `instance/thumbs`. Template dùng `thumb_url(tên_file, rộng)`.
+- CSS/JS/ảnh tĩnh tự có `?v=<mã nội dung>` nên không cần tăng số phiên bản bằng tay khi sửa file.

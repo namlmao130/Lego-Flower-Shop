@@ -48,16 +48,18 @@ def user_settings():
                 if err:
                     flash(err, "error")
                 else:
-                    remove_old_avatar(current_user.avatar)
+                    old_avatar = current_user.avatar
                     current_user.avatar = new_avatar
+                    remove_old_avatar(old_avatar)
                     db.session.commit()
                     flash("Cập nhật ảnh đại diện thành công!", "success")
             return redirect(url_for("user_settings"))
 
         elif action == "delete_avatar":
             if current_user.avatar:
-                remove_old_avatar(current_user.avatar)
+                old_avatar = current_user.avatar
                 current_user.avatar = None
+                remove_old_avatar(old_avatar)
                 db.session.commit()
                 flash("Đã gỡ ảnh đại diện, chuyển về biểu tượng mặc định.", "success")
             else:

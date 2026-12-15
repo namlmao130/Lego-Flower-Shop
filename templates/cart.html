@@ -84,7 +84,7 @@
                                     <div class="cart-item-img-box rounded-3 overflow-hidden border"
                                         style="width: 76px; height: 76px; background: #fafafa;">
                                         {% if p.thumbnail %}
-                                        <img src="{{ url_for('static', filename='uploads/' + p.thumbnail) }}"
+                                        <img src="{{ thumb_url(p.thumbnail, 160) }}"
                                             alt="{{ p.name }}" class="w-100 h-100 object-fit-cover">
                                         {% else %}
 

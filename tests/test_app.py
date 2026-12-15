@@ -17,7 +17,16 @@ os.environ["REQUIRE_POSTGRES"] = "false"
 
 from app import create_app
 from app.extensions import db
-from app.models import Admin, Category, ChatMessage, Customer, Order, OrderItem, Product
+from app.models import (
+    Admin,
+    Category,
+    ChatMessage,
+    Customer,
+    Order,
+    OrderItem,
+    Product,
+    StoredMedia,
+)
 from app.services.email_service import get_reset_serializer
 from app.services.image_service import process_and_save_avatar
 from app.services.order_service import StockUnavailable, place_order
@@ -38,6 +47,7 @@ class AppTests(unittest.TestCase):
                 "CACHE_TYPE": "NullCache",
                 "UPLOAD_FOLDER": self.directory.name,
                 "AVATAR_UPLOAD_FOLDER": str(Path(self.directory.name) / "avatars"),
+                "THUMBNAIL_CACHE_DIR": str(Path(self.directory.name) / "thumbs"),
             },
             initialize_database=False,
         )
@@ -782,6 +792,55 @@ class AppTests(unittest.TestCase):
             db.engine.dispose()
         with self.app.app_context():
             self.assertEqual(Product.query.count(), 1)
+
+    def test_uploads_survive_disk_wipe_and_thumbnails(self):
+        self.sign_in("admin")
+        image = io.BytesIO()
+        Image.new("RGB", (1600, 1200), "pink").save(image, "JPEG")
+        image.seek(0)
+        response = self.client.post(
+            "/admin/add",
+            data={"name": "Hoa mới", "price": "150000", "stock": "3", "media": (image, "hoa.jpg")},
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 302)
+        with self.app.app_context():
+            product = Product.query.filter_by(name="Hoa mới").one()
+            filename, product_id = product.thumbnail, product.id
+            self.assertIsNotNone(db.session.get(StoredMedia, filename))
+
+        # Render xóa đĩa khi deploy lại: file phải được phục hồi từ DB.
+        os.remove(Path(self.app.config["UPLOAD_FOLDER"]) / filename)
+        restored = self.client.get(f"/static/uploads/{filename}")
+        self.assertEqual(restored.status_code, 200)
+        self.assertIn("immutable", restored.headers["Cache-Control"])
+        restored.close()
+
+        thumb = self.client.get(f"/img/320/{filename}")
+        self.assertEqual(thumb.mimetype, "image/webp")
+        with Image.open(io.BytesIO(thumb.data)) as small:
+            self.assertEqual(small.size, (320, 240))
+        thumb.close()
+        self.assertEqual(self.client.get(f"/img/333/{filename}").status_code, 302)
+        self.assertEqual(self.client.get("/img/320/../config.py").status_code, 404)
+        self.assertEqual(self.client.get("/static/uploads/khong-co.jpg").status_code, 404)
+
+        html = self.client.get("/products").get_data(as_text=True)
+        self.assertIn(f"/img/480/{filename}", html)
+        self.assertRegex(html, r"css/style\.css\?v=[0-9a-f]{10}")
+
+        self.client.post(f"/admin/delete/{product_id}")
+        with self.app.app_context():
+            self.assertIsNone(db.session.get(StoredMedia, filename))
+        self.assertFalse((Path(self.app.config["UPLOAD_FOLDER"]) / filename).exists())
+
+    def test_chat_widget_only_polls_after_chat_started(self):
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn('data-chat-active="0"', html)
+        self.client.post("/api/chat/send", json={"message": "Xin chào shop"})
+        self.assertIn('data-chat-active="1"', self.client.get("/").get_data(as_text=True))
+        self.sign_in("customer")
+        self.assertIn('data-chat-active="1"', self.client.get("/products").get_data(as_text=True))
 
 
 if __name__ == "__main__":

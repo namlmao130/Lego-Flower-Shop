@@ -7,6 +7,7 @@
         const clearButton = root.querySelector('[data-clear-search]');
         const categoryInput = root.querySelector('[data-category-input]');
         const pills = [...root.querySelectorAll('[data-category]')];
+        const sortSelect = root.querySelector('[data-sort-select]');
         const productsContainer = root.nextElementSibling?.matches('[data-products-container]')
             ? root.nextElementSibling : document.querySelector('[data-products-container]');
         if (!form || !input || !productsContainer) return;
@@ -47,6 +48,7 @@
             const query = input.value.trim();
             if (query) params.set('q', query);
             if (currentCategory) params.set('category', currentCategory);
+            if (sortSelect?.value) params.set('sort', sortSelect.value);
             if (supportsPagination && page && page > 1) params.set('page', page);
             params.set('ajax', '1');
 
@@ -88,6 +90,7 @@
             input.blur();
         });
         input.addEventListener('input', updateClearButton);
+        sortSelect?.addEventListener('change', () => loadProducts());
         clearButton?.addEventListener('click', () => {
             input.value = '';
             updateClearButton();
@@ -116,6 +119,7 @@
                 input.value = '';
                 currentCategory = '';
                 if (categoryInput) categoryInput.value = '';
+                if (sortSelect) sortSelect.value = '';
                 updateClearButton();
                 updateActivePill();
                 loadProducts();

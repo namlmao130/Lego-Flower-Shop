@@ -22,6 +22,24 @@ def current_chat_session_id():
     return session_id
 
 
+CHAT_STARTED_KEY = "chat_started"
+
+
+def chat_is_active():
+    """Khách đã từng mở chat (hoặc là thành viên) thì trang mới tải/kiểm tra tin nhắn.
+
+    Khách chỉ xem hàng không tạo truy vấn chat nào, đỡ tải cho DB và máy chủ.
+    """
+    if current_user.is_authenticated and isinstance(current_user, Customer):
+        return True
+    return bool(session.get(CHAT_STARTED_KEY))
+
+
+def mark_chat_started():
+    if not session.get(CHAT_STARTED_KEY):
+        session[CHAT_STARTED_KEY] = True
+
+
 def merge_guest_chat_for_customer():
     """Merge only the guest conversation bound to this signed browser session."""
     if not current_user.is_authenticated or not isinstance(current_user, Customer):

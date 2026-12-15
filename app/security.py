@@ -88,9 +88,16 @@ def add_header(response):
     elif request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
         response.headers["Pragma"] = "no-cache"
-    # Ảnh/video/CSS/JS trong static/ được cache tối ưu 7 ngày (kết hợp cache-busting v=1.5 khi có thay đổi)
+    # File có mã phiên bản (?v=...), ảnh tải lên (tên duy nhất) và ảnh thu nhỏ không bao giờ
+    # đổi nội dung ở cùng địa chỉ -> cache 1 năm. File tĩnh khác cache 1 ngày.
+    elif response.status_code == 200 and (
+        request.args.get("v")
+        or request.path.startswith("/static/uploads/")
+        or request.path.startswith("/img/")
+    ):
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     elif request.path.startswith("/static/"):
-        response.headers["Cache-Control"] = "public, max-age=604800, immutable"
+        response.headers["Cache-Control"] = "public, max-age=86400"
 
     # CÁC HEADER BẢO MẬT BẮT BUỘC (DEFENSE-IN-DEPTH)
     response.headers["X-Content-Type-Options"] = "nosniff"

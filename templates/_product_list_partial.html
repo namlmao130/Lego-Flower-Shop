@@ -22,9 +22,10 @@
     {% for product in products %}
     <div class="col product-item-col" data-name="{{ product.name|lower }}" data-cat="{{ product.category_id or '' }}">
         <a href="{{ url_for('product_detail', product_id=product.id) }}" class="text-decoration-none text-reset">
-            <div class="card h-100 shadow-sm">
+            <div class="card h-100 shadow-sm{% if product.stock <= 0 %} is-sold-out{% endif %}">
+                {% if product.stock <= 0 %}<span class="stock-out-badge">Hết hàng</span>{% endif %}
                 {% if product.thumbnail %}
-                <img src="{{ url_for('static', filename='uploads/' + product.thumbnail) }}" class="card-img-top product-card-image" alt="{{ product.name }}" loading="lazy" decoding="async">
+                <img src="{{ thumb_url(product.thumbnail, 480) }}" srcset="{{ thumb_url(product.thumbnail, 320) }} 320w, {{ thumb_url(product.thumbnail, 480) }} 480w, {{ thumb_url(product.thumbnail, 800) }} 800w" sizes="(min-width: 992px) 25vw, (min-width: 768px) 33vw, 50vw" class="card-img-top product-card-image" alt="{{ product.name }}" loading="lazy" decoding="async">
                 {% else %}
                 <div class="card-img-top product-card-image bg-secondary d-flex align-items-center justify-content-center text-white">Chưa có ảnh</div>
                 {% endif %}
@@ -60,13 +61,13 @@
 <nav class="mt-4" aria-label="Phân trang sản phẩm">
     <ul class="pagination justify-content-center flex-wrap" id="productsPagination">
         <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
-            <a class="page-link page-link-ajax" href="{{ url_for('products', page=pagination.prev_num, q=search_query or None, category=selected_category or None) }}"
+            <a class="page-link page-link-ajax" href="{{ url_for('products', page=pagination.prev_num, q=search_query or None, category=selected_category or None, sort=selected_sort or None) }}"
                data-page="{{ pagination.prev_num or 1 }}">‹ Trước</a>
         </li>
         {% for num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
             {% if num %}
                 <li class="page-item {% if num == pagination.page %}active{% endif %}">
-                    <a class="page-link page-link-ajax" href="{{ url_for('products', page=num, q=search_query or None, category=selected_category or None) }}"
+                    <a class="page-link page-link-ajax" href="{{ url_for('products', page=num, q=search_query or None, category=selected_category or None, sort=selected_sort or None) }}"
                        data-page="{{ num }}">{{ num }}</a>
                 </li>
             {% else %}
@@ -74,7 +75,7 @@
             {% endif %}
         {% endfor %}
         <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
-            <a class="page-link page-link-ajax" href="{{ url_for('products', page=pagination.next_num, q=search_query or None, category=selected_category or None) }}"
+            <a class="page-link page-link-ajax" href="{{ url_for('products', page=pagination.next_num, q=search_query or None, category=selected_category or None, sort=selected_sort or None) }}"
                data-page="{{ pagination.next_num or pagination.pages }}">Sau ›</a>
         </li>
     </ul>

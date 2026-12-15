@@ -9,6 +9,7 @@ from PIL import Image, ImageOps
 from werkzeug.utils import secure_filename
 
 from app.models import ProductMedia
+from app.services import media_service
 
 
 def allowed_file(filename):
@@ -73,6 +74,7 @@ def save_media_files(files, product_id):
             else:
                 file.save(save_path)
 
+            media_service.persist(filename)
             saved.append(
                 ProductMedia(product_id=product_id, filename=filename, media_type=media_type)
             )
@@ -119,17 +121,13 @@ def process_and_save_avatar(file_storage, customer_id):
         avatar_filename = f"avatar_{customer_id}_{int(time.time())}.webp"
         save_path = os.path.join(app.config["AVATAR_UPLOAD_FOLDER"], avatar_filename)
         img.save(save_path, format="WEBP", quality=88, method=6)
+        media_service.persist("avatars/" + avatar_filename)
         return avatar_filename, None
     except Exception as e:
         return None, f"Không thể xử lý tệp ảnh: {str(e)}"
 
 
 def remove_old_avatar(avatar_filename):
-    """Xóa file ảnh đại diện cũ khỏi đĩa để giải phóng dung lượng."""
+    """Xóa ảnh đại diện cũ (trên đĩa và trong DB) khi không còn ai dùng."""
     if avatar_filename:
-        try:
-            old_path = os.path.join(app.config["AVATAR_UPLOAD_FOLDER"], avatar_filename)
-            if os.path.exists(old_path):
-                os.remove(old_path)
-        except Exception:
-            pass
+        media_service.remove_if_unused("avatars/" + avatar_filename)

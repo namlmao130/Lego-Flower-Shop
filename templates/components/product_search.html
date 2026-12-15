@@ -28,6 +28,16 @@
                     aria-pressed="{{ 'true' if selected_category == cat.id else 'false' }}">{{ cat.name }}</a>
                 {% endfor %}
             </div>
+            {% if sort_options %}
+            <div class="sort-select-wrap">
+                <label class="visually-hidden" for="productSortSelect">Sắp xếp</label>
+                <select name="sort" id="productSortSelect" class="form-select form-select-sm sort-select" data-sort-select>
+                    {% for value, label in sort_options.items() %}
+                    <option value="{{ value }}" {% if selected_sort == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
             <input type="hidden" name="category" id="categoryHiddenInput"
                 value="{{ selected_category or '' }}" data-category-input>
         </div>

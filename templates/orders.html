@@ -195,7 +195,7 @@
                             style="border-color: rgba(33, 36, 61, 0.05) !important;">
                             <div class="d-flex align-items-center gap-3">
                                 {% if item.product_image %}
-                                <img src="{{ url_for('static', filename='uploads/' + item.product_image) }}"
+                                <img src="{{ thumb_url(item.product_image, 160) }}"
                                     alt="{{ item.product_name }}"
                                     style="width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(0,0,0,0.06);">
                                 {% else %}

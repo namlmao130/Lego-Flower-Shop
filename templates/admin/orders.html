@@ -186,7 +186,7 @@
                                                         <div class="d-flex align-items-center gap-2">
                                                             <div class="rounded overflow-hidden border flex-shrink-0" style="width: 44px; height: 44px;">
                                                                 {% if item.product_image %}
-                                                                <img src="{{ url_for('static', filename='uploads/' + item.product_image) }}" alt="{{ item.product_name }}" class="w-100 h-100 object-fit-cover">
+                                                                <img src="{{ thumb_url(item.product_image, 160) }}" alt="{{ item.product_name }}" class="w-100 h-100 object-fit-cover">
                                                                 {% else %}
                                                                 <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted small bg-light">-</div>
                                                                 {% endif %}

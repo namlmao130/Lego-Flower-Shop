@@ -14,6 +14,7 @@ def register_routes(app):
         checkout,
         customer,
         health,
+        media,
         orders,
         products,
     )
@@ -21,6 +22,7 @@ def register_routes(app):
     # Preserve registration order and endpoint names used in existing templates.
     for module in (
         health,
+        media,
         products,
         auth,
         customer,

@@ -5,6 +5,7 @@ from app.extensions import db
 from .admin import Admin
 from .chat import ChatMessage
 from .customer import Customer
+from .media import StoredMedia
 from .order import Order, OrderItem
 from .product import Category, Product, ProductMedia
 from .review import Review
@@ -20,4 +21,5 @@ __all__ = [
     "ChatMessage",
     "Order",
     "OrderItem",
+    "StoredMedia",
 ]

@@ -2825,3 +2825,46 @@ input::-webkit-search-results-decoration {
 .pagination .page-link:hover:not(.disabled) {
     background: rgba(201, 162, 39, 0.12);
 }
+
+/* ===== Sắp xếp sản phẩm + nhãn hết hàng ===== */
+.sort-select-wrap {
+    margin-left: auto;
+}
+
+.sort-select {
+    min-width: 170px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(33, 36, 61, 0.15);
+    font-weight: 700;
+    color: #21243D;
+}
+
+.stock-out-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: rgba(33, 36, 61, 0.85);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.card.is-sold-out .product-card-image {
+    opacity: 0.55;
+    filter: grayscale(0.4);
+}
+
+@media (max-width: 767.98px) {
+    .sort-select-wrap {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sort-select {
+        width: 100%;
+        font-size: 16px;
+    }
+}

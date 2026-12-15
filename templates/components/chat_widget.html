@@ -1,7 +1,7 @@
     <!-- ============================================ -->
     <!--   WIDGET CHAT VỚI SHOP (FLOATING LIVE CHAT)  -->
     <!-- ============================================ -->
-    <div id="chatWidget" class="chat-widget" data-chat-session-id="{{ chat_session_id }}">
+    <div id="chatWidget" class="chat-widget" data-chat-session-id="{{ chat_session_id }}" data-chat-active="{{ '1' if chat_active else '0' }}">
         <!-- Cửa sổ Chat -->
         <div id="chatWindow" class="chat-window" role="dialog" aria-modal="false"
             aria-labelledby="chatWindowTitle" aria-hidden="true">

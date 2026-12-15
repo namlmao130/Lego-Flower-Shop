@@ -3,6 +3,7 @@
 from flask import flash, jsonify, redirect, render_template, request, session, url_for
 
 from app.models import Product
+from app.routes.media import thumb_url
 from app.services.cart_service import get_cart_details
 
 
@@ -67,9 +68,7 @@ def cart_add():
                 "message": f'Đã thêm {quantity} x "{product.name}" vào giỏ hàng!',
                 "product_name": product.name,
                 "product_price_str": f"{product.price:,.0f} đ",
-                "thumbnail": url_for("static", filename="uploads/" + product.thumbnail)
-                if product.thumbnail
-                else None,
+                "thumbnail": thumb_url(product.thumbnail, 160) if product.thumbnail else None,
                 "total_price": total_price,
                 "total_price_str": f"{total_price:,.0f} đ",
             }

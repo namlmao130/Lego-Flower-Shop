@@ -48,7 +48,7 @@
                     {% for product in products %}
                     <tr class="product-row" data-name="{{ (product.name or '')|lower }}" data-category="{{ product.category_id or '' }}">
                         <td class="text-center"><input type="checkbox" name="product_ids" value="{{ product.id }}" class="form-check-input product-checkbox" aria-label="Chọn {{ product.name }}"></td>
-                        <td>{% if product.thumbnail %}<img src="{{ url_for('static', filename='uploads/' + product.thumbnail) }}" class="admin-thumb" alt="Ảnh {{ product.name }}">{% else %}<div class="admin-thumb d-grid place-items-center text-muted small"></div>{% endif %}</td>
+                        <td>{% if product.thumbnail %}<img src="{{ thumb_url(product.thumbnail, 160) }}" class="admin-thumb" alt="Ảnh {{ product.name }}">{% else %}<div class="admin-thumb d-grid place-items-center text-muted small"></div>{% endif %}</td>
                         <td><div class="fw-bold">{{ product.name or '(Chưa có tên)' }}</div><small class="text-muted">ID #{{ product.id }}</small></td>
                         <td class="fw-bold text-danger">{{ "{:,.0f}".format(product.price) }} đ</td>
                         <td><span class="badge {{ 'text-bg-danger' if product.stock <= 0 else ('text-bg-warning' if product.stock < 5 else 'text-bg-success') }}">{{ product.stock }}</span></td>

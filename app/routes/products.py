@@ -11,6 +11,25 @@ from app.services.search_service import clean_search_query, search_products
 
 PRODUCTS_PER_PAGE = 24
 
+# Cách sắp xếp trên trang /products. "" = mặc định (mới nhất, hoặc liên quan nhất khi tìm kiếm).
+SORT_OPTIONS = {
+    "": "Mới nhất",
+    "price_asc": "Giá thấp đến cao",
+    "price_desc": "Giá cao đến thấp",
+    "name": "Tên A-Z",
+}
+
+
+def apply_sort(query, sort):
+    orders = {
+        "price_asc": (Product.price.asc(), Product.id.desc()),
+        "price_desc": (Product.price.desc(), Product.id.desc()),
+        "name": (Product.name.asc(), Product.id.desc()),
+    }
+    if sort not in orders:
+        return query
+    return query.order_by(None).order_by(*orders[sort])
+
 
 def index():
     # Trang chủ: hỗ trợ tìm kiếm sản phẩm và lọc theo danh mục
@@ -81,11 +100,14 @@ def products():
     q = clean_search_query(request.args.get("q", ""))
     category_id = request.args.get("category", type=int)
     page = request.args.get("page", 1, type=int)
+    sort = request.args.get("sort", "")
+    if sort not in SORT_OPTIONS:
+        sort = ""
 
     query = product_cards_query()
     if category_id:
         query = query.filter_by(category_id=category_id)
-    query = search_products(query, q)
+    query = apply_sort(search_products(query, q), sort)
 
     # QUAN TRỌNG: trước đây dùng .all() tải HẾT 300+ sản phẩm (kèm reviews của từng
     # sản phẩm) trong 1 lần -> rất nặng khi nhiều khách cùng mở trang này.
@@ -106,6 +128,7 @@ def products():
             pagination=pagination,
             search_query=q,
             selected_category=category_id,
+            selected_sort=sort,
         )
 
     return render_template(
@@ -115,6 +138,8 @@ def products():
         categories=categories,
         selected_category=category_id,
         search_query=q,
+        selected_sort=sort,
+        sort_options=SORT_OPTIONS,
     )
 
 

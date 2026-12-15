@@ -8,7 +8,11 @@ from app.extensions import db, limiter
 from app.models import Admin, ChatMessage, Customer
 from app.models.chat import ChatAttachment
 from app.services.chat_image_service import prepare_chat_image
-from app.services.chat_service import current_chat_session_id, merge_guest_chat_for_customer
+from app.services.chat_service import (
+    current_chat_session_id,
+    mark_chat_started,
+    merge_guest_chat_for_customer,
+)
 
 
 @limiter.limit("20 per minute")
@@ -26,6 +30,7 @@ def api_chat_send():
         return jsonify({"error": "Tin nhắn quá dài (tối đa 2000 ký tự)"}), 400
 
     session_id = current_chat_session_id()
+    mark_chat_started()
     customer_id = None
     sender_name = "Khách vãng lai"
 
