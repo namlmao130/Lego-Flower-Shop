@@ -384,6 +384,87 @@ class AppTests(unittest.TestCase):
             self.assertEqual(Order.query.filter(Order.id.in_(order_ids)).count(), 0)
             self.assertEqual(db.session.get(Product, self.pid).stock, 7)
 
+    def test_admin_cannot_reopen_cancelled_order_without_stock(self):
+        with self.app.app_context():
+            order = Order(
+                order_code="REOPEN-1",
+                customer_name="Reopen",
+                customer_phone="0900000000",
+                shipping_address="Test address",
+                total_price=120000 * 4,
+                status="cancelled",
+            )
+            order.items.append(
+                OrderItem(
+                    product_id=self.pid,
+                    product_name="Test bouquet",
+                    product_price=120000,
+                    quantity=4,
+                    subtotal=120000 * 4,
+                )
+            )
+            db.session.add(order)
+            db.session.get(Product, self.pid).stock = 3
+            db.session.commit()
+            order_id = order.id
+
+        self.sign_in("admin")
+        self.client.post(f"/admin/orders/{order_id}/status", data={"status": "pending"})
+        with self.app.app_context():
+            self.assertEqual(db.session.get(Order, order_id).status, "cancelled")
+            self.assertEqual(db.session.get(Product, self.pid).stock, 3)
+            db.session.get(Product, self.pid).stock = 10
+            db.session.commit()
+
+        self.client.post(f"/admin/orders/{order_id}/status", data={"status": "pending"})
+        with self.app.app_context():
+            self.assertEqual(db.session.get(Order, order_id).status, "pending")
+            self.assertEqual(db.session.get(Product, self.pid).stock, 6)
+
+    def test_checkout_rejects_overlong_fields(self):
+        self.client.post("/cart/add", data={"product_id": self.pid, "quantity": 1})
+        response = self.client.post(
+            "/checkout",
+            data={
+                "customer_name": "Guest",
+                "customer_phone": "0912345678",
+                "shipping_address": "x" * 300,
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Thông tin quá dài", response.get_data(as_text=True))
+        with self.app.app_context():
+            self.assertEqual(Order.query.count(), 0)
+            self.assertEqual(db.session.get(Product, self.pid).stock, 5)
+
+    def test_reset_link_ignores_forwarded_host(self):
+        proxied = create_app({**self.app.config, "TRUST_PROXY": "true"}, initialize_database=False)
+        with proxied.app_context():
+            db.create_all()
+            customer = Customer(phone="0911111111", email="p@example.test", full_name="P")
+            customer.set_password("pw-123456")
+            db.session.add(customer)
+            db.session.commit()
+        with patch(
+            "app.routes.auth.send_password_reset_email", return_value=(True, "sent")
+        ) as send:
+            proxied.test_client().post(
+                "/forgot-password",
+                data={"email": "p@example.test"},
+                headers={"X-Forwarded-Host": "evil.example"},
+            )
+            link = send.call_args.args[1]
+        with proxied.app_context():
+            db.session.remove()
+            db.engine.dispose()
+        self.assertNotIn("evil.example", link)
+
+    def test_order_codes_are_hard_to_guess(self):
+        from app.services.order_service import generate_order_code
+
+        code = generate_order_code()
+        self.assertRegex(code, r"^LF\d{6}[0-9A-F]{8}$")
+
     def test_customer_login_and_settings(self):
         response = self.client.post(
             "/login",

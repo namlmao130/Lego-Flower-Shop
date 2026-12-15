@@ -52,10 +52,7 @@ def index():
         )
         if not is_partial and not carousel_products:
             carousel_products = (
-                product_cards_query(with_ratings=False)
-                .order_by(Product.id.desc())
-                .limit(6)
-                .all()
+                product_cards_query(with_ratings=False).order_by(Product.id.desc()).limit(6).all()
             )
         products = query.limit(60).all()
 

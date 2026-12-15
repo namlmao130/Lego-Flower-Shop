@@ -31,6 +31,22 @@ def checkout():
                 "checkout.html", items=items, total_price=total_price, total_quantity=total_quantity
             )
 
+        # Form có maxlength nhưng request gửi thẳng có thể vượt, làm PostgreSQL báo lỗi 500.
+        if (
+            len(customer_name) > 100
+            or len(shipping_address) > 255
+            or len(delivery_time) > 100
+            or len(customer_note) > 300
+        ):
+            flash(
+                "Thông tin quá dài: họ tên tối đa 100 ký tự, địa chỉ 255 ký tự, "
+                "thời gian giao 100 ký tự, ghi chú 300 ký tự.",
+                "error",
+            )
+            return render_template(
+                "checkout.html", items=items, total_price=total_price, total_quantity=total_quantity
+            )
+
         customer_phone = normalize_phone(customer_phone)
         if not PHONE_REGEX.match(customer_phone):
             flash(

@@ -11,27 +11,57 @@ from app.security import admin_required
 VALID_ORDER_STATUSES = {"pending", "confirmed", "shipping", "completed", "cancelled"}
 
 
+class InsufficientStock(Exception):
+    """Reopening a cancelled order would make stock negative."""
+
+    def __init__(self, order_code, product_name):
+        self.order_code = order_code
+        self.product_name = product_name
+        super().__init__(order_code, product_name)
+
+
 def _set_order_status(order, new_status):
-    """Change status while keeping product stock consistent."""
+    """Change status while keeping product stock consistent.
+
+    Reopening a cancelled order takes stock back atomically; if any product no
+    longer has enough stock, raise InsufficientStock so the caller rolls back
+    instead of silently clamping stock to zero (overselling).
+    """
     old_status = order.status
     if new_status == old_status:
         return
+    if new_status == "cancelled":
+        for item in order.items:
+            if item.product_id:
+                Product.query.filter_by(id=item.product_id).update(
+                    {Product.stock: Product.stock + item.quantity}, synchronize_session=False
+                )
+    elif old_status == "cancelled":
+        for item in order.items:
+            if not item.product_id:
+                continue
+            updated = Product.query.filter(
+                Product.id == item.product_id, Product.stock >= item.quantity
+            ).update({Product.stock: Product.stock - item.quantity}, synchronize_session=False)
+            if updated != 1:
+                raise InsufficientStock(order.order_code, item.product_name)
     order.status = new_status
-    if new_status == "cancelled" and old_status != "cancelled":
-        for item in order.items:
-            if item.product:
-                item.product.stock += item.quantity
-    elif old_status == "cancelled" and new_status != "cancelled":
-        for item in order.items:
-            if item.product:
-                item.product.stock = max(0, item.product.stock - item.quantity)
+
+
+def _insufficient_stock_message(error):
+    return (
+        f'Không thể mở lại đơn #{error.order_code}: sản phẩm "{error.product_name}" '
+        "không còn đủ hàng trong kho."
+    )
 
 
 def _restore_stock_before_delete(order):
     if order.status not in ("completed", "cancelled"):
         for item in order.items:
-            if item.product:
-                item.product.stock += item.quantity
+            if item.product_id:
+                Product.query.filter_by(id=item.product_id).update(
+                    {Product.stock: Product.stock + item.quantity}, synchronize_session=False
+                )
 
 
 @admin_required
@@ -81,7 +111,12 @@ def admin_order_update_status(order_id):
     order = Order.query.get_or_404(order_id)
     new_status = request.form.get("status")
     if new_status in VALID_ORDER_STATUSES:
-        _set_order_status(order, new_status)
+        try:
+            _set_order_status(order, new_status)
+        except InsufficientStock as error:
+            db.session.rollback()
+            flash(_insufficient_stock_message(error), "error")
+            return redirect(url_for("admin_orders"))
         db.session.commit()
         flash(
             f'Đã cập nhật trạng thái đơn #{order.order_code} thành "{order.status_label}"!',
@@ -136,8 +171,13 @@ def admin_orders_bulk_action():
         if new_status not in VALID_ORDER_STATUSES:
             flash("Trạng thái đơn hàng không hợp lệ.", "error")
             return redirect(url_for("admin_orders"))
-        for order in orders:
-            _set_order_status(order, new_status)
+        try:
+            for order in orders:
+                _set_order_status(order, new_status)
+        except InsufficientStock as error:
+            db.session.rollback()
+            flash(_insufficient_stock_message(error) + " Chưa đơn nào được đổi.", "error")
+            return redirect(url_for("admin_orders"))
         db.session.commit()
         flash(f"Đã cập nhật trạng thái cho {len(orders)} đơn hàng.", "success")
     else:

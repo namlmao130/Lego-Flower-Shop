@@ -29,11 +29,7 @@ def get_categories_with_products():
     may be detached from the request's database session, so lazy-loading
     ``category.products`` would fail in production.
     """
-    return (
-        Category.query.options(selectinload(Category.products))
-        .order_by(Category.name)
-        .all()
-    )
+    return Category.query.options(selectinload(Category.products)).order_by(Category.name).all()
 
 
 def product_cards_query(with_ratings=True):

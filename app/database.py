@@ -29,30 +29,38 @@ def ensure_product_carousel_columns():
 
 
 def ensure_database_indexes():
-    """Tự động đảm bảo tất cả chỉ mục (indexes) tối ưu hiệu năng tồn tại mà không làm thay đổi hay mất dữ liệu."""
-    try:
-        with db.engine.connect() as conn:
-            indexes = [
-                "CREATE INDEX IF NOT EXISTS idx_products_category_id_desc ON products(category_id, id DESC)",
-                "CREATE INDEX IF NOT EXISTS idx_products_carousel_order ON products(is_carousel, carousel_order, id DESC)",
-                "CREATE INDEX IF NOT EXISTS idx_chat_messages_session_id_id ON chat_messages(session_id, id ASC)",
-                "CREATE INDEX IF NOT EXISTS idx_chat_messages_unread_badge ON chat_messages(sender_type, is_read)",
-                "CREATE INDEX IF NOT EXISTS idx_orders_customer_created ON orders(customer_id, created_at DESC)",
-                "CREATE UNIQUE INDEX IF NOT EXISTS ix_customers_email ON customers(email) WHERE email IS NOT NULL",
-            ]
-            for idx_sql in indexes:
+    """Tự động đảm bảo các chỉ mục hiệu năng tồn tại mà không làm thay đổi hay mất dữ liệu.
+
+    Mỗi chỉ mục chạy trong transaction riêng: trên PostgreSQL một lệnh lỗi sẽ hủy
+    cả transaction, nên gom chung sẽ làm các chỉ mục sau bị bỏ qua mà không ai biết.
+    """
+    indexes = [
+        "CREATE INDEX IF NOT EXISTS idx_products_category_id_desc ON products(category_id, id DESC)",
+        "CREATE INDEX IF NOT EXISTS idx_products_carousel_order ON products(is_carousel, carousel_order, id DESC)",
+        "CREATE INDEX IF NOT EXISTS idx_chat_messages_session_id_id ON chat_messages(session_id, id ASC)",
+        "CREATE INDEX IF NOT EXISTS idx_chat_messages_unread_badge ON chat_messages(sender_type, is_read)",
+        "CREATE INDEX IF NOT EXISTS idx_orders_customer_created ON orders(customer_id, created_at DESC)",
+        "CREATE UNIQUE INDEX IF NOT EXISTS ix_customers_email ON customers(email) WHERE email IS NOT NULL",
+    ]
+    for idx_sql in indexes:
+        try:
+            with db.engine.begin() as conn:
                 conn.execute(db.text(idx_sql))
-            if app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite"):
+        except Exception as exc:
+            app.logger.warning("Không tạo được chỉ mục (%s): %s", idx_sql.split(" ON ")[0], exc)
+    if app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite"):
+        try:
+            with db.engine.begin() as conn:
                 conn.execute(db.text("PRAGMA optimize"))
-            conn.commit()
-    except Exception:
-        pass
+        except Exception:
+            pass
 
 
 def create_default_admin():
     """Tạo sẵn 1 tài khoản admin nếu chưa có, để bạn login lần đầu."""
     if not Admin.query.filter_by(username="admin").first():
         import secrets
+
         admin = Admin(username="admin")
         password = os.environ.get("ADMIN_PASSWORD", "")
         if not password and db.engine.dialect.name == "postgresql":
@@ -68,7 +76,9 @@ def create_default_admin():
         db.session.commit()
         if generated:
             print(f">>> [BẢO MẬT] Đã tạo tài khoản admin: username=admin | MẬT KHẨU: {password}")
-            print(">>> Vui lòng lưu lại mật khẩu trên hoặc cấu hình ADMIN_PASSWORD trong môi trường!")
+            print(
+                ">>> Vui lòng lưu lại mật khẩu trên hoặc cấu hình ADMIN_PASSWORD trong môi trường!"
+            )
         else:
             print(">>> Đã tạo tài khoản admin: username=admin")
 

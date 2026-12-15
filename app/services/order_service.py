@@ -8,9 +8,10 @@ from app.models import Order, OrderItem, Product
 
 
 def generate_order_code():
-    """Tạo mã đơn hàng dạng LF + NămThángNgày + 4 ký tự ngẫu nhiên (VD: LF261002A1B2)"""
+    """Tạo mã đơn hàng dạng LF + NămThángNgày + 8 ký tự ngẫu nhiên (VD: LF261002A1B2C3D4)"""
     now_str = datetime.now().strftime("%y%m%d")
-    rand_str = uuid.uuid4().hex[:4].upper()
+    # 8 ký tự hex: đủ khó đoán để không dò mã đơn của khách vãng lai.
+    rand_str = uuid.uuid4().hex[:8].upper()
     return f"LF{now_str}{rand_str}"
 
 

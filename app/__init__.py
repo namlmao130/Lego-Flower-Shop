@@ -25,7 +25,9 @@ def create_app(config_overrides=None, *, initialize_database=True):
     if config_overrides:
         app.config.update(config_overrides)
     if str(app.config.get("TRUST_PROXY", os.environ.get("TRUST_PROXY", "false"))).lower() == "true":
-        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+        # Không tin X-Forwarded-Host: link đặt lại mật khẩu dùng host của request,
+        # kẻ tấn công có thể gửi header giả để link trong email trỏ sang trang của họ.
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=0)
 
     compress.init_app(app)
     cache.init_app(app)

@@ -26,6 +26,8 @@ def order_success(order_code):
     return render_template("order_success.html", order=order)
 
 
+# Chỉ giới hạn khi tra cứu đơn (chống dò mã đơn/SĐT), không ảnh hưởng xem danh sách.
+@limiter.limit("20 per minute", exempt_when=lambda: not request.values.get("identifier"))
 def my_orders_view():
     """Trang xem & tra cứu đơn hàng của bạn (dành cho cả khách đã đăng nhập và khách vãng lai)."""
     search_query = ""
@@ -72,7 +74,9 @@ def my_orders_view():
                     if is_in_session or phone_matched:
                         guest_orders = session.get("guest_orders", [])
                         if exact_order.order_code not in guest_orders:
-                            session["guest_orders"] = (guest_orders + [exact_order.order_code])[-50:]
+                            session["guest_orders"] = (guest_orders + [exact_order.order_code])[
+                                -50:
+                            ]
                             session.modified = True
                         return redirect(url_for("order_detail", order_code=exact_order.order_code))
                     elif not phone_input:
@@ -136,7 +140,7 @@ def order_cancel_customer(order_code):
 
     cancel_reason = (
         request.form.get("cancel_reason") or "Khách hàng yêu cầu hủy đơn qua website"
-    ).strip()
+    ).strip()[:255]
 
     # Cập nhật trạng thái một cách Atomic: chỉ cập nhật nếu status vẫn đang là 'pending'
     updated = Order.query.filter_by(id=order.id, status="pending").update(
