@@ -5,7 +5,7 @@ const catalog = JSON.parse(document.getElementById('fidCatalog').textContent);
 const $ = (id) => document.getElementById(id);
 const MAX_SIDE = 1280;
 const CACHE = 'flower-id-v1';
-const SINGLE_KEY = 'flower-id-single-thread';
+const SINGLE_KEY = 'flower-id-single-thread-2';
 const START_TIMEOUT_MS = 45000;
 
 let sessionPromise = null;

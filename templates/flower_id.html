@@ -43,11 +43,12 @@
 </div>
 
 <script type="application/json" id="fidCatalog">{{ catalog|tojson }}</script>
+{# ortWorker có h=2: đổi địa chỉ để trình duyệt bỏ bản đã lưu kèm header cũ (thiếu COEP, wasm-unsafe-eval). #}
 <script type="application/json" id="fidConfig">{{ {
     "indexUrl": url_for('static', filename='flower-id/index.bin'),
     "modelUrl": url_for('static', filename=meta.model.file),
     "ortModule": url_for('static', filename='vendor/ort/ort.wasm.min.mjs'),
-    "ortWorker": url_for('static', filename='vendor/ort/ort-wasm-simd-threaded.mjs'),
+    "ortWorker": url_for('static', filename='vendor/ort/ort-wasm-simd-threaded.mjs', h=2),
     "ortWasm": meta.ort_wasm,
     "thresholds": meta.thresholds,
     "productUrl": url_for('product_detail', product_id=0),
