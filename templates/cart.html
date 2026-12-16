@@ -98,7 +98,7 @@
                                         {{ p.name }}
                                     </a>
                                     <div class="text-danger fw-bold" style="font-size: 0.95rem;">
-                                        {{ "{:,.0f}".format(p.price) }} đ
+                                        {{ p.price|vnd }}
                                     </div>
                                     {% if p.stock < 5 and p.stock> 0 %}
                                         <span class="badge bg-warning-subtle text-warning-emphasis border"
@@ -131,7 +131,7 @@
                                 <div class="text-end" style="min-width: 95px;">
                                     <div class="fw-bold text-dark item-subtotal-val" id="subtotal-{{ p.id }}"
                                         style="font-size: 1.05rem;">
-                                        {{ "{:,.0f}".format(item.subtotal) }} đ
+                                        {{ item.subtotal|vnd }}
                                     </div>
                                     <form method="POST" action="{{ url_for('cart_remove', product_id=p.id) }}"
                                         class="m-0">
@@ -172,8 +172,7 @@
 
                     <div class="d-flex justify-content-between text-secondary mb-2 small">
                         <span>Tạm tính:</span>
-                        <strong class="text-dark font-monospace" id="cartSubtotal">{{ "{:,.0f}".format(total_price) }}
-                            đ</strong>
+                        <strong class="text-dark font-monospace" id="cartSubtotal">{{ total_price|vnd }}</strong>
                     </div>
 
                     <div class="d-flex justify-content-between text-secondary mb-3 small">
@@ -186,8 +185,7 @@
                     <div class="border-top pt-3 mb-3" style="border-color: rgba(33, 36, 61, 0.08) !important;">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <span class="fw-bold text-dark fs-6">Tổng tiền:</span>
-                            <span class="fw-bold fs-4 text-danger font-monospace" id="cartTotalPrice">{{
-                                "{:,.0f}".format(total_price) }} đ</span>
+                            <span class="fw-bold fs-4 text-danger font-monospace" id="cartTotalPrice">{{ total_price|vnd }}</span>
                         </div>
                         <div class="text-muted small" style="font-size: 0.78rem;">
                             (Đã bao gồm VAT)

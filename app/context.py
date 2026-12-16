@@ -6,6 +6,7 @@ from functools import lru_cache
 
 from flask import current_app, session
 
+from app.formatting import vnd
 from app.services.catalog_service import get_cached_categories
 from app.services.chat_service import chat_is_active, current_chat_session_id
 
@@ -57,3 +58,4 @@ def register(app):
     app.context_processor(inject_cart_count)
     app.context_processor(inject_chat_session)
     app.url_defaults(add_static_version)
+    app.add_template_filter(vnd, "vnd")

@@ -42,7 +42,7 @@
                     </div>
                     {% endif %}
                     <div class="mt-auto pt-1">
-                        <span class="product-price">{{ "{:,.0f}".format(product.price) }} đ</span>
+                        <span class="product-price">{{ product.price|vnd }}</span>
                     </div>
                 </div>
             </div>

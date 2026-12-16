@@ -126,7 +126,7 @@
                                 {% endif %}
                             </td>
                             <td>
-                                <strong class="text-danger fs-6">{{ "{:,.0f}".format(o.total_price) }} đ</strong>
+                                <strong class="text-danger fs-6">{{ o.total_price|vnd }}</strong>
                                 <div class="small text-muted">Thanh toán: Liên hệ sau</div>
                             </td>
                             <td>
@@ -193,18 +193,18 @@
                                                             </div>
                                                             <div>
                                                                 <div class="fw-semibold small">{{ item.product_name }}</div>
-                                                                <div class="text-muted small">x{{ item.quantity }} • {{ "{:,.0f}".format(item.product_price) }} đ</div>
+                                                                <div class="text-muted small">x{{ item.quantity }} • {{ item.product_price|vnd }}</div>
                                                             </div>
                                                         </div>
                                                         <div class="fw-bold text-danger">
-                                                            {{ "{:,.0f}".format(item.subtotal) }} đ
+                                                            {{ item.subtotal|vnd }}
                                                         </div>
                                                     </div>
                                                     {% endfor %}
                                                 </div>
                                                 <div class="d-flex justify-content-between align-items-center pt-2">
                                                     <span class="fw-bold">Tổng thanh toán:</span>
-                                                    <span class="fw-bold fs-5 text-danger">{{ "{:,.0f}".format(o.total_price) }} đ</span>
+                                                    <span class="fw-bold fs-5 text-danger">{{ o.total_price|vnd }}</span>
                                                 </div>
                                             </div>
                                             <div class="modal-footer border-0">

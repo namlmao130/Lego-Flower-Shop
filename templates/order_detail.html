@@ -180,13 +180,13 @@
                                 <div>
                                     <h6 class="fw-bold text-dark mb-1">{{ item.product_name }}</h6>
                                     <div class="text-muted small">
-                                        {{ "{:,.0f}".format(item.product_price) }} đ × {{ item.quantity }}
+                                        {{ item.product_price|vnd }} × {{ item.quantity }}
                                     </div>
                                 </div>
                             </div>
                             <div class="text-end">
                                 <div class="fw-bold text-dark font-monospace fs-6">
-                                    {{ "{:,.0f}".format(item.subtotal) }} đ
+                                    {{ item.subtotal|vnd }}
                                 </div>
                             </div>
                         </div>
@@ -197,7 +197,7 @@
                     <div class="p-3 rounded-3 mb-4" style="background: #fafaf9; border: 1px solid rgba(33, 36, 61, 0.06);">
                         <div class="d-flex justify-content-between text-secondary small mb-2">
                             <span>Tạm tính:</span>
-                            <span class="font-monospace fw-semibold">{{ "{:,.0f}".format(order.total_price) }} đ</span>
+                            <span class="font-monospace fw-semibold">{{ order.total_price|vnd }}</span>
                         </div>
                         <div class="d-flex justify-content-between text-secondary small mb-2">
                             <span>Phí giao hàng:</span>
@@ -205,7 +205,7 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                             <span class="fw-bold text-dark">Tổng cộng thanh toán:</span>
-                            <span class="fw-bold fs-4 text-danger font-monospace">{{ "{:,.0f}".format(order.total_price) }} đ</span>
+                            <span class="fw-bold fs-4 text-danger font-monospace">{{ order.total_price|vnd }}</span>
                         </div>
                     </div>
 

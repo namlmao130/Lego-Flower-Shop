@@ -48,7 +48,7 @@
                         <span class="hero-card-placeholder">Chưa có ảnh</span>
                         {% endif %}
                         <strong>{{ product.name }}</strong>
-                        <span class="hero-card-price">{{ "{:,.0f}".format(product.price) }} đ</span>
+                        <span class="hero-card-price">{{ product.price|vnd }}</span>
                     </a>
                     {% endfor %}
                 </div>

@@ -207,12 +207,12 @@
                                         {{ item.product_name }}
                                     </div>
                                     <div class="text-muted small">
-                                        {{ "{:,.0f}".format(item.product_price) }} đ × {{ item.quantity }}
+                                        {{ item.product_price|vnd }} × {{ item.quantity }}
                                     </div>
                                 </div>
                             </div>
                             <div class="fw-bold text-dark font-monospace">
-                                {{ "{:,.0f}".format(item.subtotal) }} đ
+                                {{ item.subtotal|vnd }}
                             </div>
                         </div>
                         {% endfor %}
@@ -246,8 +246,7 @@
                         class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pt-2">
                         <div>
                             <span class="text-muted small">Tổng thanh toán:</span>
-                            <span class="fw-bold fs-5 text-danger font-monospace ms-2">{{
-                                "{:,.0f}".format(ord.total_price) }} đ</span>
+                            <span class="fw-bold fs-5 text-danger font-monospace ms-2">{{ ord.total_price|vnd }}</span>
                             <span class="badge bg-light text-secondary border ms-2 small">Liên hệ sau</span>
                         </div>
 

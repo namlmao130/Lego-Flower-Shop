@@ -32,8 +32,16 @@
         padding-bottom: 3px !important;
         border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
         margin-top: 4px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .shop-navbar .navbar-nav::-webkit-scrollbar {
+        display: none;
     }
     .shop-navbar .nav-link {
+        flex: 0 0 auto;
         font-size: 0.8rem !important;
         padding: 4px 6px !important;
         white-space: nowrap !important;
@@ -53,6 +61,33 @@
         margin-top: 6px !important;
         z-index: 1095 !important;
     }
+}
+
+/* Màn hình hẹp: bỏ "Đăng ký" (trang đăng nhập có sẵn liên kết đăng ký) để menu vừa một hàng */
+@media (max-width: 420px) {
+    .shop-navbar .nav-link-register {
+        display: none !important;
+    }
+    .shop-navbar .nav-link {
+        padding: 4px 4px !important;
+    }
+}
+
+/* Thẻ sản phẩm carousel: ảnh chiếm phần còn lại, tên và giá nằm sát ngay dưới ảnh */
+.hero-card {
+    justify-content: flex-start !important;
+    gap: 6px;
+}
+.hero-card img,
+.hero-card-placeholder {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto !important;
+    object-position: center bottom;
+}
+.hero-card strong {
+    flex: 0 0 auto;
+    margin-top: 0 !important;
 }
 
 /* Bong bóng xem trước tin nhắn nổi sang trọng */

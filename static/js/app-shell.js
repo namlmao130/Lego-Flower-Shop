@@ -157,8 +157,8 @@ class Petal {
         ctx.bezierCurveTo(-this.size * 0.9, this.size * 0.4, -this.size * 0.8, -this.size * 0.8, 0, -this.size * 0.6);
         const grad = ctx.createLinearGradient(-this.size, -this.size, this.size, this.size);
         grad.addColorStop(0, this.color);
-        grad.addColorStop(0.7, '#881337');
-        grad.addColorStop(1, '#4c0519');
+        grad.addColorStop(0.75, '#fb7185');
+        grad.addColorStop(1, '#e11d48');
         ctx.fillStyle = grad;
         ctx.fill();
         ctx.restore();
@@ -330,7 +330,10 @@ if (toolbarBackdrop) {
 
 // Nhả cánh hoa tự động (nhịp độ tối ưu theo thiết bị để máy mát và mượt mà)
 const petalSpawnDelay = isMobileScreen ? 700 : 450;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 setInterval(() => {
+    // Trên điện thoại, cánh hoa tự rơi chỉ khi đang mở menu, để không đè lên chữ và ảnh
+    if (reduceMotion || (isMobileScreen && !isOpen)) return;
     if (Math.random() < 0.45) spawnPetal(isOpen ? 270 : 50, Math.random() * height);
 }, petalSpawnDelay);
 

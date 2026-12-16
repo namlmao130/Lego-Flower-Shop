@@ -557,12 +557,12 @@
                                                 <span class="fw-bold text-dark">{{ item.product_name }}</span>
                                                 {% endif %}
                                                 <div class="text-muted small mt-1">
-                                                    {{ "{:,.0f}".format(item.price) }}đ × {{ item.quantity }}
+                                                    {{ item.price|vnd }} × {{ item.quantity }}
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="fw-bold text-dark font-monospace">
-                                            {{ "{:,.0f}".format(item.subtotal) }}đ
+                                            {{ item.subtotal|vnd }}
                                         </div>
                                     </div>
                                     {% endfor %}
@@ -593,8 +593,7 @@
                                     </div>
                                     <div class="text-end">
                                         <span class="text-muted small me-2">Tổng thanh toán:</span>
-                                        <span class="fw-bold fs-5 text-danger font-monospace">{{
-                                            "{:,.0f}".format(ord.total_price) }}đ</span>
+                                        <span class="fw-bold fs-5 text-danger font-monospace">{{ ord.total_price|vnd }}</span>
                                     </div>
                                 </div>
                             </div>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ product.name }} - Lego Flower{% endblock %}
 {% block og_type %}product{% endblock %}
-{% block meta_description %}{{ product.name }}: {{ "{:,.0f}".format(product.price) }} đ. {{ (product.description or 'Hoa Lego lắp ráp thủ công, giữ mãi không tàn.')|striptags|truncate(140) }}{% endblock %}
+{% block meta_description %}{{ product.name }}: {{ product.price|vnd }}. {{ (product.description or 'Hoa Lego lắp ráp thủ công, giữ mãi không tàn.')|striptags|truncate(140) }}{% endblock %}
 {% block og_image %}{% if product.thumbnail %}{{ request.url_root.rstrip('/') }}{{ thumb_url(product.thumbnail, 800) }}{% else %}{{ url_for('static', filename='images/logo.png', _external=True) }}{% endif %}{% endblock %}
 
 {% block content %}
@@ -71,7 +71,7 @@
                         {% endif %}
             </div>
 
-            <h3 class="text-danger">{{ "{:,.0f}".format(product.price) }} đ</h3>
+            <h3 class="text-danger">{{ product.price|vnd }}</h3>
             <p>
                 {% if product.stock > 0 %}
                 <span class="badge bg-success">Còn hàng ({{ product.stock }})</span>
@@ -311,7 +311,7 @@
                             {% endif %}
                             <h5 class="card-title">{{ r.name }}</h5>
                             <div class="mt-auto pt-1">
-                                <span class="product-price">{{ "{:,.0f}".format(r.price) }} đ</span>
+                                <span class="product-price">{{ r.price|vnd }}</span>
                             </div>
                         </div>
                     </div>

@@ -50,7 +50,7 @@
                 {% endif %}
                 <div class="d-flex align-items-center justify-content-between pt-2 border-top" style="border-color: rgba(201, 162, 39, 0.3) !important;">
                     <span class="fw-bold text-dark">Tổng tiền:</span>
-                    <span class="fw-bold fs-5 text-danger">{{ "{:,.0f}".format(order.total_price) }} đ</span>
+                    <span class="fw-bold fs-5 text-danger">{{ order.total_price|vnd }}</span>
                 </div>
             </div>
 
@@ -74,7 +74,7 @@
                             </div>
                         </div>
                         <div class="fw-bold text-danger small">
-                            {{ "{:,.0f}".format(item.subtotal) }} đ
+                            {{ item.subtotal|vnd }}
                         </div>
                     </div>
                     {% endfor %}

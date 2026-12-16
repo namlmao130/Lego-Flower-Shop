@@ -2,6 +2,7 @@
 
 from flask import flash, jsonify, redirect, render_template, request, session, url_for
 
+from app.formatting import vnd
 from app.models import Product
 from app.routes.media import thumb_url
 from app.services.cart_service import get_cart_details
@@ -67,10 +68,10 @@ def cart_add():
                 "cart_count": total_quantity,
                 "message": f'Đã thêm {quantity} x "{product.name}" vào giỏ hàng!',
                 "product_name": product.name,
-                "product_price_str": f"{product.price:,.0f} đ",
+                "product_price_str": vnd(product.price),
                 "thumbnail": thumb_url(product.thumbnail, 160) if product.thumbnail else None,
                 "total_price": total_price,
-                "total_price_str": f"{total_price:,.0f} đ",
+                "total_price_str": vnd(total_price),
             }
         )
 
@@ -123,9 +124,9 @@ def cart_update():
                 "success": True,
                 "cart_count": total_quantity,
                 "item_subtotal": item_subtotal,
-                "item_subtotal_str": f"{item_subtotal:,.0f} đ",
+                "item_subtotal_str": vnd(item_subtotal),
                 "total_price": total_price,
-                "total_price_str": f"{total_price:,.0f} đ",
+                "total_price_str": vnd(total_price),
                 "total_quantity": total_quantity,
                 "quantity": cart.get(pid_str, 0),
                 "max_reached": max_reached,
