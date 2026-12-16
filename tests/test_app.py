@@ -222,7 +222,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual(response.headers["Cross-Origin-Embedder-Policy"], "credentialless")
         csp = response.headers["Content-Security-Policy"]
         self.assertIn("'wasm-unsafe-eval'", csp)
-        self.assertIn("https://*.hf.co", csp)
+        self.assertIn("connect-src 'self' https://cdn.jsdelivr.net", csp)
         self.assertIn(b'id="fidCatalog"', response.data)
         self.assertNotIn(
             "wasm-unsafe-eval", self.client.get("/").headers["Content-Security-Policy"]

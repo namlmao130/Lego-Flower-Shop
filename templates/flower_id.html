@@ -16,7 +16,7 @@
     <div class="fid-panel">
         <label class="btn btn-dark btn-lg w-100" for="fidFile">Chọn ảnh bó hoa</label>
         <input type="file" id="fidFile" accept="image/*" class="visually-hidden">
-        <p class="small text-muted mt-2 mb-0">Ảnh được xử lý ngay trên máy của bạn, không gửi lên máy chủ. Lần đầu cần tải mô hình khoảng 25 MB.</p>
+        <p class="small text-muted mt-2 mb-0">Ảnh được xử lý ngay trên máy của bạn, không gửi lên máy chủ. Lần đầu cần tải mô hình khoảng 24 MB, các lần sau dùng lại.</p>
         <div id="fidStatus" class="fid-status d-none" role="status" aria-live="polite">
             <div class="d-flex justify-content-between small mb-1"><span id="fidStatusText">Đang chuẩn bị...</span><span id="fidPercent"></span></div>
             <div class="progress" style="height: 8px"><div id="fidBar" class="progress-bar bg-success" style="width: 0%"></div></div>
@@ -45,7 +45,7 @@
 <script type="application/json" id="fidCatalog">{{ catalog|tojson }}</script>
 <script type="application/json" id="fidConfig">{{ {
     "indexUrl": url_for('static', filename='flower-id/index.bin'),
-    "modelUrl": meta.model.url,
+    "modelUrl": url_for('static', filename=meta.model.file),
     "ortModule": url_for('static', filename='vendor/ort/ort.wasm.min.mjs'),
     "ortWorker": url_for('static', filename='vendor/ort/ort-wasm-simd-threaded.mjs'),
     "ortWasm": meta.ort_wasm,

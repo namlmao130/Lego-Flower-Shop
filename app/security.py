@@ -108,9 +108,7 @@ def add_header(response):
     # Trang nhận diện hoa cần chạy WebAssembly và tải mô hình/thư viện từ CDN.
     flower_id = request.endpoint == "flower_id"
     wasm = " 'wasm-unsafe-eval'" if flower_id else ""
-    extra_connect = (
-        " https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co" if flower_id else ""
-    )
+    extra_connect = " https://cdn.jsdelivr.net" if flower_id else ""
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
         f"script-src 'self' 'unsafe-inline'{wasm} https://cdn.jsdelivr.net; "

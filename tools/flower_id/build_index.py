@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import struct
 import urllib.request
 
@@ -24,6 +25,7 @@ HF = "https://huggingface.co"
 DINO_REPO = "Xenova/dinov2-small"
 DINO_REV = "c2bb04a51fab207c420665f1946016107bffc701"
 DINO_FILE = "onnx/model_quantized.onnx"
+MODEL_FILE = "dinov2-small-q.onnx"
 SEG_REPO = "onnx-community/BiRefNet_lite-ONNX"
 SEG_FILE = "onnx/model.onnx"
 ORT_WASM = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.wasm"
@@ -273,13 +275,16 @@ def build(products, uploads, out_dir, cache):
         print(f"{i + 1}/{len(products)} {items[-1]['code']} {p.name}")
 
     os.makedirs(out_dir, exist_ok=True)
+    # Trình duyệt tải mô hình từ chính shop (máy chủ Singapore) cho nhanh.
+    shutil.copyfile(dino_path, os.path.join(out_dir, MODEL_FILE))
     write_bin(
         os.path.join(out_dir, "index.bin"), len(items), cls, cls_owner, dense, dense_owner, hists
     )
     meta = {
         "version": 1,
         "model": {
-            "url": model_url(DINO_REPO, DINO_FILE, DINO_REV),
+            "file": "flower-id/" + MODEL_FILE,
+            "source": model_url(DINO_REPO, DINO_FILE, DINO_REV),
             "name": "DINOv2-small (Apache-2.0)",
         },
         "ort_wasm": ORT_WASM,

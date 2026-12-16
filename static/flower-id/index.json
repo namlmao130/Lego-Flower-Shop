@@ -1,7 +1,8 @@
 {
  "version": 1,
  "model": {
-  "url": "https://huggingface.co/Xenova/dinov2-small/resolve/c2bb04a51fab207c420665f1946016107bffc701/onnx/model_quantized.onnx",
+  "file": "flower-id/dinov2-small-q.onnx",
+  "source": "https://huggingface.co/Xenova/dinov2-small/resolve/c2bb04a51fab207c420665f1946016107bffc701/onnx/model_quantized.onnx",
   "name": "DINOv2-small (Apache-2.0)"
  },
  "ort_wasm": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.wasm",
