@@ -13,6 +13,7 @@ def register_routes(app):
         chat,
         checkout,
         customer,
+        flower_id,
         health,
         media,
         orders,
@@ -35,5 +36,6 @@ def register_routes(app):
         admin_orders,
         chat,
         admin_chat,
+        flower_id,
     ):
         module.register_routes(app)

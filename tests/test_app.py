@@ -215,6 +215,19 @@ class AppTests(unittest.TestCase):
         )
         self.assertEqual(self.client.get("/health").json["status"], "ok")
 
+    def test_flower_id_page_allows_in_browser_model(self):
+        response = self.client.get("/nhan-dien-hoa")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["Cross-Origin-Opener-Policy"], "same-origin")
+        self.assertEqual(response.headers["Cross-Origin-Embedder-Policy"], "credentialless")
+        csp = response.headers["Content-Security-Policy"]
+        self.assertIn("'wasm-unsafe-eval'", csp)
+        self.assertIn("https://*.hf.co", csp)
+        self.assertIn(b'id="fidCatalog"', response.data)
+        self.assertNotIn(
+            "wasm-unsafe-eval", self.client.get("/").headers["Content-Security-Policy"]
+        )
+
     def test_admin_access_is_preserved(self):
         self.assertEqual(self.client.get("/admin/dashboard").status_code, 302)
         self.sign_in("customer")

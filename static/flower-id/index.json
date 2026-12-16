@@ -1,0 +1,1319 @@
+{
+ "version": 1,
+ "model": {
+  "url": "https://huggingface.co/Xenova/dinov2-small/resolve/c2bb04a51fab207c420665f1946016107bffc701/onnx/model_quantized.onnx",
+  "name": "DINOv2-small (Apache-2.0)"
+ },
+ "ort_wasm": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.wasm",
+ "thresholds": {
+  "sure": 0.78,
+  "maybe": 0.68
+ },
+ "items": [
+  {
+   "code": "A1",
+   "name": "Hoa Mộc Lan",
+   "image": "canhle_A1_1_1.jpg"
+  },
+  {
+   "code": "A2",
+   "name": "Hoa Mặt Cười",
+   "image": "canhle_A2_1_2.jpg"
+  },
+  {
+   "code": "A3",
+   "name": "Hoa Hoàng Anh",
+   "image": "canhle_A3_1_3.jpg"
+  },
+  {
+   "code": "A4",
+   "name": "Hoa Thược Dược",
+   "image": "canhle_A4_1_4.jpg"
+  },
+  {
+   "code": "A5",
+   "name": "Hoa Gạo",
+   "image": "canhle_A5_1_5.jpg"
+  },
+  {
+   "code": "A6",
+   "name": "Hoa Nhài",
+   "image": "canhle_A6_1_6.jpg"
+  },
+  {
+   "code": "A7",
+   "name": "Hoa Bìm Bìm",
+   "image": "canhle_A7_1_7.jpg"
+  },
+  {
+   "code": "A8",
+   "name": "Lá Bạch Đàn",
+   "image": "canhle_A8_1_8.jpg"
+  },
+  {
+   "code": "B1",
+   "name": "Hoa Oải Hương",
+   "image": "canhle_B1_1_9.jpg"
+  },
+  {
+   "code": "B2",
+   "name": "Lá Dương Sỉ",
+   "image": "canhle_B2_2_1.jpg"
+  },
+  {
+   "code": "B3",
+   "name": "Hoa Nhất Chi Mai",
+   "image": "canhle_B3_2_2.jpg"
+  },
+  {
+   "code": "B4",
+   "name": "Hoa Hồng Xanh",
+   "image": "canhle_B4_2_3.jpg"
+  },
+  {
+   "code": "B5",
+   "name": "Hoa Dâm Bụt",
+   "image": "canhle_B5_2_4.jpg"
+  },
+  {
+   "code": "B6",
+   "name": "Hoa Lan Hồ Điệp",
+   "image": "canhle_B6_2_5.jpg"
+  },
+  {
+   "code": "B7",
+   "name": "Hoa Cúc Xanh",
+   "image": "canhle_B7_2_6.jpg"
+  },
+  {
+   "code": "B8",
+   "name": "Hoa Diên Vĩ",
+   "image": "canhle_B8_2_7.jpg"
+  },
+  {
+   "code": "C1",
+   "name": "Hoa Cúc Vạn Thọ",
+   "image": "canhle_C1_2_8.jpg"
+  },
+  {
+   "code": "C2",
+   "name": "Hoa Mẫu Đơn",
+   "image": "canhle_C2_2_9.jpg"
+  },
+  {
+   "code": "C3",
+   "name": "Hoa Trà",
+   "image": "canhle_C3_2_10.jpg"
+  },
+  {
+   "code": "C4",
+   "name": "Hoa Cát Tường",
+   "image": "canhle_C4_3_1.jpg"
+  },
+  {
+   "code": "C5",
+   "name": "Cành Đào Đông",
+   "image": "canhle_C5_3_2.jpg"
+  },
+  {
+   "code": "C6",
+   "name": "Hoa Hồng Vàng",
+   "image": "canhle_C6_3_3.jpg"
+  },
+  {
+   "code": "C7",
+   "name": "Hoa Ngôi Sao",
+   "image": "canhle_C7_3_4.jpg"
+  },
+  {
+   "code": "C8",
+   "name": "Lá Rải Rác",
+   "image": "canhle_C8_3_5.jpg"
+  },
+  {
+   "code": "D1",
+   "name": "Hoa Hồng Đỏ",
+   "image": "canhle_D1_3_6.jpg"
+  },
+  {
+   "code": "D2",
+   "name": "Hoa Cánh Bướm",
+   "image": "canhle_D2_3_7.jpg"
+  },
+  {
+   "code": "D3",
+   "name": "Hoa Cẩm Tú Cầu",
+   "image": "canhle_D3_3_8.jpg"
+  },
+  {
+   "code": "D4",
+   "name": "Hoa Hồng",
+   "image": "canhle_D4_3_9.jpg"
+  },
+  {
+   "code": "D5",
+   "name": "Hoa Hồng Đôi",
+   "image": "canhle_D5_3_10.jpg"
+  },
+  {
+   "code": "D6",
+   "name": "Hoa Linh Lan",
+   "image": "canhle_D6_4_1.jpg"
+  },
+  {
+   "code": "D7",
+   "name": "Hoa Quế",
+   "image": "canhle_D7_4_2.jpg"
+  },
+  {
+   "code": "D8",
+   "name": "Lá ô liu",
+   "image": "canhle_D8_4_3.jpg"
+  },
+  {
+   "code": "E1",
+   "name": "Cúc Ngũ Sắc",
+   "image": "canhle_E1_4_4.jpg"
+  },
+  {
+   "code": "E2",
+   "name": "Hoa Chuông Tím",
+   "image": "canhle_E2_4_5.jpg"
+  },
+  {
+   "code": "E3",
+   "name": "Hoa Cúc Hoạ Mi",
+   "image": "canhle_E3_4_6.jpg"
+  },
+  {
+   "code": "E4",
+   "name": "Hoa Hải Quỳ",
+   "image": "canhle_E4_4_7.jpg"
+  },
+  {
+   "code": "E5",
+   "name": "Hoa Thiên Điểu",
+   "image": "canhle_E5_4_8.jpg"
+  },
+  {
+   "code": "E6",
+   "name": "Hoa Hải Đường",
+   "image": "canhle_E6_4_9.jpg"
+  },
+  {
+   "code": "E7",
+   "name": "Hoa Lan Hoàng Dương",
+   "image": "canhle_E7_4_10.jpg"
+  },
+  {
+   "code": "E8",
+   "name": "Tuyết Sơn Phi Hổ",
+   "image": "canhle_E8_5_1.jpg"
+  },
+  {
+   "code": "F1",
+   "name": "Hoa Phi Yến",
+   "image": "canhle_F1_5_2.jpg"
+  },
+  {
+   "code": "F2",
+   "name": "Hoa Cỏ Ban",
+   "image": "canhle_F2_5_3.jpg"
+  },
+  {
+   "code": "F3",
+   "name": "Hoa Sen Núi",
+   "image": "canhle_F3_5_4.jpg"
+  },
+  {
+   "code": "F4",
+   "name": "Hoa Tử Đinh Hương",
+   "image": "canhle_F4_5_5.jpg"
+  },
+  {
+   "code": "F5",
+   "name": "Hoa Loa Kèn",
+   "image": "canhle_F5_5_6.jpg"
+  },
+  {
+   "code": "F6",
+   "name": "Hoa Anh Đào",
+   "image": "canhle_F6_5_7.jpg"
+  },
+  {
+   "code": "F7",
+   "name": "Hoa Lan Vanda",
+   "image": "canhle_F7_5_8.jpg"
+  },
+  {
+   "code": "F8",
+   "name": "Hoa Tuyết Cầu",
+   "image": "canhle_F8_5_9.jpg"
+  },
+  {
+   "code": "G1",
+   "name": "Hoa Trường Thọ",
+   "image": "canhle_G1_5_10.jpg"
+  },
+  {
+   "code": "G2",
+   "name": "Hoa Thiên Nữ",
+   "image": "canhle_G2_5_11.jpg"
+  },
+  {
+   "code": "G3",
+   "name": "Hoa Thiết Lan",
+   "image": "canhle_G3_6_1.jpg"
+  },
+  {
+   "code": "G4",
+   "name": "Hoa Bắp",
+   "image": "canhle_G4_6_2.jpg"
+  },
+  {
+   "code": "G5",
+   "name": "Hoa Oxalis",
+   "image": "canhle_G5_6_3.jpg"
+  },
+  {
+   "code": "G6",
+   "name": "Hoa Gió",
+   "image": "canhle_G6_6_4.jpg"
+  },
+  {
+   "code": "G7",
+   "name": "Hoa Bong Bóng",
+   "image": "canhle_G7_6_5.jpg"
+  },
+  {
+   "code": "G8",
+   "name": "Hoa Kim Ngư Thảo",
+   "image": "canhle_G8_6_6.jpg"
+  },
+  {
+   "code": "H1",
+   "name": "Mẫu Đơn Trắng",
+   "image": "canhle_H1_6_7.jpg"
+  },
+  {
+   "code": "H2",
+   "name": "Mẫu Đơn Hồng",
+   "image": "canhle_H2_6_8.jpg"
+  },
+  {
+   "code": "H3",
+   "name": "Hoa Bướm",
+   "image": "canhle_H3_6_9.jpg"
+  },
+  {
+   "code": "H4",
+   "name": "Hoa Táo",
+   "image": "canhle_H4_6_10.jpg"
+  },
+  {
+   "code": "H5",
+   "name": "Hoa Lục Băng",
+   "image": "canhle_H5_6_11.jpg"
+  },
+  {
+   "code": "H6",
+   "name": "Hoa Ngũ Sắc",
+   "image": "canhle_H6_6_12.jpg"
+  },
+  {
+   "code": "H7",
+   "name": "Hoa Dâm Bụt Nhỏ",
+   "image": "canhle_H7_7_1.jpg"
+  },
+  {
+   "code": "H8",
+   "name": "Hoa Trà Vàng",
+   "image": "canhle_H8_7_2.jpg"
+  },
+  {
+   "code": "I1",
+   "name": "Hoa Nhí Xanh",
+   "image": "canhle_I1_7_3.jpg"
+  },
+  {
+   "code": "I2",
+   "name": "Hoa Nhí Trắng",
+   "image": "canhle_I2_7_4.jpg"
+  },
+  {
+   "code": "I3",
+   "name": "Nụ Hồng Tím",
+   "image": "canhle_I3_7_5.jpg"
+  },
+  {
+   "code": "I4",
+   "name": "Nụ Hồng Xanh",
+   "image": "canhle_I4_7_6.jpg"
+  },
+  {
+   "code": "I5",
+   "name": "Hoa Dành Dành",
+   "image": "canhle_I5_7_7.jpg"
+  },
+  {
+   "code": "I6",
+   "name": "Hoa Bướm Xanh",
+   "image": "canhle_I6_7_8.jpg"
+  },
+  {
+   "code": "I7",
+   "name": "Lá Mộc Tê",
+   "image": "canhle_I7_7_9.jpg"
+  },
+  {
+   "code": "I8",
+   "name": "Hoa Dâm Bụt Hồng",
+   "image": "canhle_I8_7_10.jpg"
+  },
+  {
+   "code": "K1",
+   "name": "Hoa Lân Thảo",
+   "image": "canhle_K1_7_11.jpg"
+  },
+  {
+   "code": "K2",
+   "name": "Hoa Hướng Dương",
+   "image": "canhle_K2_8_1.jpg"
+  },
+  {
+   "code": "K3",
+   "name": "Hoa Dâm Bụt Tím",
+   "image": "canhle_K3_8_2.jpg"
+  },
+  {
+   "code": "K4",
+   "name": "Hoa Sen Núi 2",
+   "image": "canhle_K4_8_3.jpg"
+  },
+  {
+   "code": "K5",
+   "name": "Hoa Cát Cánh",
+   "image": "canhle_K5_8_4.jpg"
+  },
+  {
+   "code": "K6",
+   "name": "Hoa Ban",
+   "image": "canhle_K6_8_5.jpg"
+  },
+  {
+   "code": "K7",
+   "name": "Hoa Hồng xanh mẫu 2",
+   "image": "canhle_K7_8_6.jpg"
+  },
+  {
+   "code": "K8",
+   "name": "Hoa Hồng Trắng",
+   "image": "canhle_K8_8_7.jpg"
+  },
+  {
+   "code": "K9",
+   "name": "Hoa Hồng Mẫu 2",
+   "image": "canhle_K9_8_8.jpg"
+  },
+  {
+   "code": "K10",
+   "name": "Hoa hồng tím",
+   "image": "canhle_K10_8_9.jpg"
+  },
+  {
+   "code": "K11",
+   "name": "Hoa Hồng Đỏ Mẫu 2",
+   "image": "canhle_K11_8_10.jpg"
+  },
+  {
+   "code": "K12",
+   "name": "Hoa Hồng Xanh Mẫu 3",
+   "image": "canhle_K12_8_11.jpg"
+  },
+  {
+   "code": "K13",
+   "name": "Hoa Hồng Mẫu 3",
+   "image": "canhle_K13_8_12.jpg"
+  },
+  {
+   "code": "K14",
+   "name": "Hoa Hồng Đỏ Mẫu 3",
+   "image": "canhle_K14_9_1.jpg"
+  },
+  {
+   "code": "K15",
+   "name": "Hồng Xanh Nhuỵ Trắng",
+   "image": "canhle_K15_9_2.png"
+  },
+  {
+   "code": "K16",
+   "name": "Hoa Lan Tiêu",
+   "image": "canhle_K16_9_3.jpg"
+  },
+  {
+   "code": "K17",
+   "name": "Mẫu Đơn Trắng Nhuỵ Hồng",
+   "image": "canhle_K17_9_4.jpg"
+  },
+  {
+   "code": "K18",
+   "name": "Hoa loa kèn nhiều màu",
+   "image": "canhle_K18_9_5.jpg"
+  },
+  {
+   "code": "K19",
+   "name": "Hoa Cầu Vồng",
+   "image": "canhle_K19_9_6.jpg"
+  },
+  {
+   "code": "K20",
+   "name": "Cúc Vạn Thọ Vàng",
+   "image": "canhle_K20_9_7.jpg"
+  },
+  {
+   "code": "K21",
+   "name": "Hoa Lan Nam Phi",
+   "image": "canhle_K21_9_8.jpg"
+  },
+  {
+   "code": "K22",
+   "name": "Lan Phalaenopsis",
+   "image": "canhle_K22_9_9.jpg"
+  },
+  {
+   "code": "K23",
+   "name": "Lá Bắc Vàng",
+   "image": "canhle_K23_9_10.jpg"
+  },
+  {
+   "code": "K24",
+   "name": "Hoa Ô Đầu",
+   "image": "canhle_K24_9_11.jpg"
+  },
+  {
+   "code": "K25",
+   "name": "Bỉ ngạn",
+   "image": "canhle_K25_10_1.jpg"
+  },
+  {
+   "code": "K26",
+   "name": "Hoa tử vi",
+   "image": "canhle_K26_10_2.jpg"
+  },
+  {
+   "code": "K27",
+   "name": "Hoa Cúc Trắng",
+   "image": "canhle_K27_10_3.jpg"
+  },
+  {
+   "code": "K28",
+   "name": "Lá Bạch Đàn 2",
+   "image": "canhle_K28_10_4.jpg"
+  },
+  {
+   "code": "K29",
+   "name": "Hoa Chuông Gió",
+   "image": "canhle_K29_10_5.jpg"
+  },
+  {
+   "code": "K30",
+   "name": "Hướng Dương mẫu 2",
+   "image": "canhle_K30_10_6.png"
+  },
+  {
+   "code": "K31",
+   "name": "Cây Ban Âu",
+   "image": "canhle_K31_10_7.jpg"
+  },
+  {
+   "code": "K32",
+   "name": "Hoa Quỳnh Hương",
+   "image": "canhle_K32_10_8.jpg"
+  },
+  {
+   "code": "K33",
+   "name": "Hoa Hàm Tiếu",
+   "image": "canhle_K33_10_9.jpg"
+  },
+  {
+   "code": "K34",
+   "name": "Hoa Bách Hợp",
+   "image": "canhle_K34_10_10.jpg"
+  },
+  {
+   "code": "L1",
+   "name": "Hoa Trâm Ổi",
+   "image": "canhle_L1_10_11.jpg"
+  },
+  {
+   "code": "L2",
+   "name": "Hoa Nhĩ Thảo",
+   "image": "canhle_L2_11_1.jpg"
+  },
+  {
+   "code": "L3",
+   "name": "Hoa Mai Xanh",
+   "image": "canhle_L3_11_2.jpg"
+  },
+  {
+   "code": "L4",
+   "name": "Hoa Súng Tím",
+   "image": "canhle_L4_11_3.jpg"
+  },
+  {
+   "code": "L5",
+   "name": "Hoa Lạc Tiên",
+   "image": "canhle_L5_11_4.jpg"
+  },
+  {
+   "code": "L6",
+   "name": "Hoa Ông Lão",
+   "image": "canhle_L6_11_5.jpg"
+  },
+  {
+   "code": "L7",
+   "name": "Hoa Sen Hồng",
+   "image": "canhle_L7_11_6.jpg"
+  },
+  {
+   "code": "L8",
+   "name": "Hoa Thuỷ Tiên",
+   "image": "canhle_L8_11_7.jpg"
+  },
+  {
+   "code": "M1",
+   "name": "Hoa Sen Xanh",
+   "image": "canhle_M1_11_8.jpg"
+  },
+  {
+   "code": "M2",
+   "name": "Hoa Tulip Vàng",
+   "image": "canhle_M2_11_9.jpg"
+  },
+  {
+   "code": "M3",
+   "name": "Hoa Lan Chuông",
+   "image": "canhle_M3_11_10.jpg"
+  },
+  {
+   "code": "M4",
+   "name": "Hoa Thuỷ Liên",
+   "image": "canhle_M4_11_11.jpg"
+  },
+  {
+   "code": "M5",
+   "name": "Hoa Thanh Cúc",
+   "image": "canhle_M5_12_1.jpg"
+  },
+  {
+   "code": "M6",
+   "name": "Hoa Mao Lương Xanh",
+   "image": "canhle_M6_12_2.jpg"
+  },
+  {
+   "code": "M7",
+   "name": "Hoa Sứ",
+   "image": "canhle_M7_12_3.jpg"
+  },
+  {
+   "code": "M8",
+   "name": "Hoa Lam Điệp",
+   "image": "canhle_M8_12_4.jpg"
+  },
+  {
+   "code": "M9",
+   "name": "Hoa Vô Ưu",
+   "image": "canhle_M9_12_5.jpg"
+  },
+  {
+   "code": "M10",
+   "name": "Hoa Bối Mẫu",
+   "image": "canhle_M10_12_6.jpg"
+  },
+  {
+   "code": "M11",
+   "name": "Hoa Chanh Dây",
+   "image": "canhle_M11_12_7.jpg"
+  },
+  {
+   "code": "M12",
+   "name": "Hoa Tinh Cần",
+   "image": "canhle_M12_12_8.jpg"
+  },
+  {
+   "code": "M13",
+   "name": "Hoa Cúc Vàng",
+   "image": "canhle_M13_12_9.jpg"
+  },
+  {
+   "code": "M14",
+   "name": "Hoa Lan Bồ Câu",
+   "image": "canhle_M14_12_10.jpg"
+  },
+  {
+   "code": "M15",
+   "name": "Hoa Kim Ngân Thảo",
+   "image": "canhle_M15_12_11.jpg"
+  },
+  {
+   "code": "M16",
+   "name": "Hoa Long Đởm",
+   "image": "canhle_M16_13_1.jpg"
+  },
+  {
+   "code": "M17",
+   "name": "Hoa Mao Địa Hoàng",
+   "image": "canhle_M17_13_2.jpg"
+  },
+  {
+   "code": "M18",
+   "name": "Hoa Thiên Vũ",
+   "image": "canhle_M18_13_3.jpg"
+  },
+  {
+   "code": "M19",
+   "name": "Hoa Bỉ Ngạn Vàng",
+   "image": "canhle_M19_13_4.jpg"
+  },
+  {
+   "code": "M20",
+   "name": "Hoa Sao Tím",
+   "image": "canhle_M20_13_5.jpg"
+  },
+  {
+   "code": "M21",
+   "name": "Hoa Dương Dược",
+   "image": "canhle_M21_13_6.jpg"
+  },
+  {
+   "code": "M22",
+   "name": "Hoa Mạn Đà La",
+   "image": "canhle_M22_13_7.jpg"
+  },
+  {
+   "code": "M23",
+   "name": "Hoa Diên Vĩ Mái Nhà",
+   "image": "canhle_M23_13_8.jpg"
+  },
+  {
+   "code": "M24",
+   "name": "Hoa Cỏ Diên Linh",
+   "image": "canhle_M24_13_9.jpg"
+  },
+  {
+   "code": "M25",
+   "name": "Hoa Sương Rồng",
+   "image": "canhle_M25_13_10.jpg"
+  },
+  {
+   "code": "M26",
+   "name": "Hoa Cỏ Roi Ngựa",
+   "image": "canhle_M26_13_11.jpg"
+  },
+  {
+   "code": "M27",
+   "name": "Chùm Lavender",
+   "image": "canhle_M27_14_1.jpg"
+  },
+  {
+   "code": "M28",
+   "name": "Hoa Bồ Câu Tím",
+   "image": "canhle_M28_14_2.jpg"
+  },
+  {
+   "code": "M29",
+   "name": "Hoa Clematis",
+   "image": "canhle_M29_14_3.jpg"
+  },
+  {
+   "code": "M30",
+   "name": "Hoa Thảo Đường",
+   "image": "canhle_M30_14_4.jpg"
+  },
+  {
+   "code": "M31",
+   "name": "Hoa Ô Liu",
+   "image": "canhle_M31_14_5.jpg"
+  },
+  {
+   "code": "M32",
+   "name": "Hoa Phong Lan",
+   "image": "canhle_M32_14_6.jpg"
+  },
+  {
+   "code": "M33",
+   "name": "Hoa Linh Lan 2",
+   "image": "canhle_M33_14_7.jpg"
+  },
+  {
+   "code": "M34",
+   "name": "Hoa Đỗ Quyên",
+   "image": "canhle_M34_14_8.jpg"
+  },
+  {
+   "code": "M35",
+   "name": "Hoa Bướm Vàng",
+   "image": "canhle_M35_14_9.jpg"
+  },
+  {
+   "code": "M36",
+   "name": "Hải Quỳ Trắng",
+   "image": "canhle_M36_14_10.jpg"
+  },
+  {
+   "code": "M37",
+   "name": "Hoa Phi Tuyết",
+   "image": "canhle_M37_14_11.jpg"
+  },
+  {
+   "code": "M38",
+   "name": "Hoa Kem Chanh",
+   "image": "canhle_M38_15_1.jpg"
+  },
+  {
+   "code": "M39",
+   "name": "Hoa Ma Lan",
+   "image": "canhle_M39_15_2.jpg"
+  },
+  {
+   "code": "M40",
+   "name": "Hoa Clover",
+   "image": "canhle_M40_15_3.jpg"
+  },
+  {
+   "code": "M41",
+   "name": "Hoa Trúc Đào",
+   "image": "canhle_M41_15_4.jpg"
+  },
+  {
+   "code": "N1",
+   "name": "Hoa Cỏ Ban Hồng",
+   "image": "canhle_N1_15_5.png"
+  },
+  {
+   "code": "N2",
+   "name": "Hoa Cỏ Ban Xanh",
+   "image": "canhle_N2_15_6.png"
+  },
+  {
+   "code": "N3",
+   "name": "Hoa Lan Vanda Hồng",
+   "image": "canhle_N3_15_7.png"
+  },
+  {
+   "code": "N5",
+   "name": "Hoa Lan Vanda Xanh",
+   "image": "canhle_N5_15_8.png"
+  },
+  {
+   "code": "N6",
+   "name": "Hoa Mẫu Đơn Xanh",
+   "image": "canhle_N6_15_9.png"
+  },
+  {
+   "code": "N7",
+   "name": "Hoa Mẫu Đơn Hồng",
+   "image": "canhle_N7_15_10.png"
+  },
+  {
+   "code": "N8",
+   "name": "Dâm Bụt Xanh Nhỏ",
+   "image": "canhle_N8_15_11.png"
+  },
+  {
+   "code": "O1",
+   "name": "Dâm Bụt Hồng Nhỏ",
+   "image": "canhle_O1_16_1.png"
+  },
+  {
+   "code": "O2",
+   "name": "Hoa Đỗ Quyên Hồng",
+   "image": "canhle_O2_16_2.jpg"
+  },
+  {
+   "code": "O3",
+   "name": "Hoa Clivia Xanh",
+   "image": "canhle_O3_16_3.jpg"
+  },
+  {
+   "code": "O4",
+   "name": "Hoa Mộc Tê Xanh",
+   "image": "canhle_O4_16_4.jpg"
+  },
+  {
+   "code": "O5",
+   "name": "Hoa Mộc Tê Hồng",
+   "image": "canhle_O5_16_5.jpg"
+  },
+  {
+   "code": "O6",
+   "name": "Hoa Mộc Tê Vàng",
+   "image": "canhle_O6_16_6.jpg"
+  },
+  {
+   "code": "O7",
+   "name": "Hoa Malan Tím",
+   "image": "canhle_O7_16_7.jpg"
+  },
+  {
+   "code": "O8",
+   "name": "Hoa Malan Xanh",
+   "image": "canhle_O8_16_8.jpg"
+  },
+  {
+   "code": "O9",
+   "name": "Hoa Malan Vàng",
+   "image": "canhle_O9_16_9.jpg"
+  },
+  {
+   "code": "P1",
+   "name": "Hoa Thuỷ Tiên Tím",
+   "image": "canhle_P1_16_10.jpg"
+  },
+  {
+   "code": "P2",
+   "name": "Hoa Thuỷ Tiên Trắng",
+   "image": "canhle_P2_16_11.jpg"
+  },
+  {
+   "code": "P3",
+   "name": "Hoa Thuỷ Tiên Vàng",
+   "image": "canhle_P3_17_1.jpg"
+  },
+  {
+   "code": "P4",
+   "name": "Hoa Thuỷ Tiên Xanh",
+   "image": "canhle_P4_17_2.jpg"
+  },
+  {
+   "code": "P5",
+   "name": "Hoa Clivia Tím",
+   "image": "canhle_P5_17_3.jpg"
+  },
+  {
+   "code": "P6",
+   "name": "Hoa Clivia Vàng",
+   "image": "canhle_P6_17_4.jpg"
+  },
+  {
+   "code": "P7",
+   "name": "Hoa Đỗ Quyên Xanh",
+   "image": "canhle_P7_17_5.jpg"
+  },
+  {
+   "code": "P8",
+   "name": "Hoa Đỗ Quyên Tím",
+   "image": "canhle_P8_17_6.jpg"
+  },
+  {
+   "code": "P8",
+   "name": "Chuông Lục",
+   "image": "canhle_P8_17_7.png"
+  },
+  {
+   "code": "Q1",
+   "name": "Tử Đằng",
+   "image": "canhle_Q1_17_8.png"
+  },
+  {
+   "code": "Q2",
+   "name": "Diên Vĩ Lam",
+   "image": "canhle_Q2_17_9.png"
+  },
+  {
+   "code": "Q3",
+   "name": "Lá Trúc Điểm",
+   "image": "canhle_Q3_17_10.png"
+  },
+  {
+   "code": "Q4",
+   "name": "Tulip vàng",
+   "image": "canhle_Q4_18_1.png"
+  },
+  {
+   "code": "Q5",
+   "name": "Tiểu Mẫu Đơn",
+   "image": "canhle_Q5_18_2.png"
+  },
+  {
+   "code": "Q6",
+   "name": "Hoa Lưu Ly",
+   "image": "canhle_Q6_18_3.png"
+  },
+  {
+   "code": "Q7",
+   "name": "Hoa Tử Lan",
+   "image": "canhle_Q7_18_4.png"
+  },
+  {
+   "code": "Q8",
+   "name": "Hoa Anh Túc",
+   "image": "canhle_Q8_18_5.png"
+  },
+  {
+   "code": "S1",
+   "name": "Hoa Đào Mộc",
+   "image": "canhle_S1_18_6.png"
+  },
+  {
+   "code": "S2",
+   "name": "Hoa Lam Linh Lan",
+   "image": "canhle_S2_18_7.png"
+  },
+  {
+   "code": "S3",
+   "name": "Hoa Thu Cúc Cam",
+   "image": "canhle_S3_18_8.png"
+  },
+  {
+   "code": "S4",
+   "name": "Hoa Tử Mẫu Đ",
+   "image": "canhle_S4_18_9.png"
+  },
+  {
+   "code": "S5",
+   "name": "Hoa Mao Lương Cam",
+   "image": "canhle_S5_19_1.png"
+  },
+  {
+   "code": "S6",
+   "name": "Hoa Lài",
+   "image": "canhle_S6_19_2.png"
+  },
+  {
+   "code": "S7",
+   "name": "Hồng Liên Hoa",
+   "image": "canhle_S7_19_3.png"
+  },
+  {
+   "code": "S8",
+   "name": "Đồng Tiền Vàng",
+   "image": "canhle_S8_19_4.png"
+  },
+  {
+   "code": "S9",
+   "name": "Hoa Dừa Cạn",
+   "image": "canhle_S9_19_5.png"
+  },
+  {
+   "code": "655069",
+   "name": "IB - Hoa hướng dương",
+   "image": "inbrixx_655069_1_1.png"
+  },
+  {
+   "code": "655070",
+   "name": "IB - Hoa Quỳnh",
+   "image": "inbrixx_655070_1_2.png"
+  },
+  {
+   "code": "655071",
+   "name": "IB - Hoa Thiên Điểu",
+   "image": "inbrixx_655071_1_3.png"
+  },
+  {
+   "code": "655072",
+   "name": "IB - Hoa Súng",
+   "image": "inbrixx_655072_1_4.png"
+  },
+  {
+   "code": "655073",
+   "name": "IB - Hoa Hải Đường",
+   "image": "inbrixx_655073_1_5.png"
+  },
+  {
+   "code": "655074",
+   "name": "IB - Hoa Đào",
+   "image": "inbrixx_655074_1_6.png"
+  },
+  {
+   "code": "655075",
+   "name": "IB - Hoa Mộc Lan",
+   "image": "inbrixx_655075_1_7.png"
+  },
+  {
+   "code": "655076",
+   "name": "IB - Hoa Cúc Mẫu Đơn",
+   "image": "inbrixx_655076_1_8.png"
+  },
+  {
+   "code": "655077",
+   "name": "IB - Hoa Anh Đào",
+   "image": "inbrixx_655077_1_9.png"
+  },
+  {
+   "code": "655078",
+   "name": "IB - Lá Bạch Đàn",
+   "image": "inbrixx_655078_2_1.png"
+  },
+  {
+   "code": "655079",
+   "name": "IB - Lá Đu Đủ",
+   "image": "inbrixx_655079_2_2.png"
+  },
+  {
+   "code": "655042",
+   "name": "IB - Hoa tulip",
+   "image": "inbrixx_655042_2_3.jpg"
+  },
+  {
+   "code": "655042",
+   "name": "IB-Tulip Hồng",
+   "image": "inbrixx_655042_new_2_4.jpg"
+  },
+  {
+   "code": "655053",
+   "name": "IB-Lily Hồng",
+   "image": "inbrixx_655053_new_2_5.jpg"
+  },
+  {
+   "code": "655043",
+   "name": "IB - Hoa Hồng Đỏ",
+   "image": "inbrixx_655043_2_6.png"
+  },
+  {
+   "code": "655044",
+   "name": "IB - Hoa Sen",
+   "image": "inbrixx_655044_2_7.png"
+  },
+  {
+   "code": "655045",
+   "name": "IB - Hoa Cẩm Tú Cầu",
+   "image": "inbrixx_655045_2_8.png"
+  },
+  {
+   "code": "655046",
+   "name": "IB - Hoa Chùm Nhí",
+   "image": "inbrixx_655046_2_9.png"
+  },
+  {
+   "code": "655047",
+   "name": "IB - Hoa Trà",
+   "image": "inbrixx_655047_2_10.png"
+  },
+  {
+   "code": "655048",
+   "name": "IB - Hoa Lan Hồ Điệp",
+   "image": "inbrixx_655048_2_11.png"
+  },
+  {
+   "code": "655049",
+   "name": "IB - Hoa Mẫu Đơn",
+   "image": "inbrixx_655049_3_1.png"
+  },
+  {
+   "code": "655050",
+   "name": "IB - Hoa Linh Lan",
+   "image": "inbrixx_655050_3_2.png"
+  },
+  {
+   "code": "655051",
+   "name": "IB - Hoa Cẩm Chướng",
+   "image": "inbrixx_655051_3_3.png"
+  },
+  {
+   "code": "655052",
+   "name": "IB - Hoa Cát Tường",
+   "image": "inbrixx_655052_3_4.png"
+  },
+  {
+   "code": "655053",
+   "name": "IB - Hoa Lily",
+   "image": "inbrixx_655053_3_5.png"
+  },
+  {
+   "code": "655054",
+   "name": "IB - Hoa Violet",
+   "image": "inbrixx_655054_3_6.png"
+  },
+  {
+   "code": "655055",
+   "name": "IB - Hoa Cúc Tana",
+   "image": "inbrixx_655055_3_7.png"
+  },
+  {
+   "code": "Ys66009",
+   "name": "YS - Hoa Violet",
+   "image": "inbrixx_Ys66009_3_8.png"
+  },
+  {
+   "code": "Ys66010",
+   "name": "YS - Hoa Cẩm Chướng",
+   "image": "inbrixx_Ys66010_3_9.png"
+  },
+  {
+   "code": "Ys66011",
+   "name": "YS - Hoa Hồng Vàng",
+   "image": "inbrixx_Ys66011_3_10.png"
+  },
+  {
+   "code": "Ys66012",
+   "name": "YS - Hoa Nhí",
+   "image": "inbrixx_Ys66012_3_11.png"
+  },
+  {
+   "code": "Ys66013",
+   "name": "YS - Hoa Sơn Trà",
+   "image": "inbrixx_Ys66013_4_1.png"
+  },
+  {
+   "code": "Ys66014",
+   "name": "YS - Tulip Vàng",
+   "image": "inbrixx_Ys66014_4_2.png"
+  },
+  {
+   "code": "Ys66015",
+   "name": "YS - Hoa Tulip Hồng",
+   "image": "inbrixx_Ys66015_4_3.png"
+  },
+  {
+   "code": "Ys66016",
+   "name": "YS - Hoa Tulip Tím",
+   "image": "inbrixx_Ys66016_4_4.png"
+  },
+  {
+   "code": "Ys66017",
+   "name": "YS - Hoa Linh Lan",
+   "image": "inbrixx_Ys66017_4_5.png"
+  },
+  {
+   "code": "Ys66018",
+   "name": "YS - Hoa Cẩm Tú Cầu",
+   "image": "inbrixx_Ys66018_4_6.png"
+  },
+  {
+   "code": "Ys66019",
+   "name": "YS - Hoa Ly Hồng",
+   "image": "inbrixx_Ys66019_4_7.png"
+  },
+  {
+   "code": "Ys66020",
+   "name": "YS - Hoa Ly Xanh",
+   "image": "inbrixx_Ys66020_4_8.png"
+  },
+  {
+   "code": "Ys66021",
+   "name": "YS - Hoa Ly Vàng",
+   "image": "inbrixx_Ys66021_4_9.png"
+  },
+  {
+   "code": "Ys66022",
+   "name": "YS - Hoa Cát Tường",
+   "image": "inbrixx_Ys66022_4_10.png"
+  },
+  {
+   "code": "Ys66023",
+   "name": "YS - Hoa Sen",
+   "image": "inbrixx_Ys66023_4_11.png"
+  },
+  {
+   "code": "Ys66024",
+   "name": "YS - Hoa Dành Dành",
+   "image": "inbrixx_Ys66024_5_1.png"
+  },
+  {
+   "code": "Ys66025",
+   "name": "YS - Hoa Mẫu Đơn",
+   "image": "inbrixx_Ys66025_5_2.png"
+  },
+  {
+   "code": "Ys66026",
+   "name": "YS - Hoa Mộc Tê",
+   "image": "inbrixx_Ys66026_5_3.png"
+  },
+  {
+   "code": "Ys66027",
+   "name": "YS - Sen Mẫu Đơn",
+   "image": "inbrixx_Ys66027_5_4.png"
+  },
+  {
+   "code": "Ys66028",
+   "name": "YS - Hoa Súng",
+   "image": "inbrixx_Ys66028_5_5.png"
+  },
+  {
+   "code": "p48",
+   "name": "Hoa Chuông",
+   "image": "inbrixx_p48_5_6.png"
+  },
+  {
+   "code": "p49",
+   "name": "Hoa Hồng Phai",
+   "image": "inbrixx_p49_5_7.png"
+  },
+  {
+   "code": "p50",
+   "name": "Hoa Mõm Chó",
+   "image": "inbrixx_p50_5_8.png"
+  },
+  {
+   "code": "p51",
+   "name": "Quả Cây Tràm",
+   "image": "inbrixx_p51_5_9.png"
+  },
+  {
+   "code": "S2219",
+   "name": "Block - Ly Xanh",
+   "image": "inbrixx_S2219_5_10.png"
+  },
+  {
+   "code": "S2220",
+   "name": "Block - Ly Hồng",
+   "image": "inbrixx_S2220_5_11.png"
+  },
+  {
+   "code": "S2242",
+   "name": "Block - Hoa Dâm Bụt",
+   "image": "inbrixx_S2242_6_1.png"
+  },
+  {
+   "code": "S2243",
+   "name": "Block - Hoa Cúc Zinnia",
+   "image": "inbrixx_S2243_6_2.png"
+  },
+  {
+   "code": "S2245",
+   "name": "Block - Hoa Cúc Hồng",
+   "image": "inbrixx_S2245_6_3.png"
+  },
+  {
+   "code": "S2246",
+   "name": "Block - Hoa Trà",
+   "image": "inbrixx_S2246_6_4.png"
+  },
+  {
+   "code": "S2248",
+   "name": "Block - Hoa Mẫu Đơn",
+   "image": "inbrixx_S2248_6_5.png"
+  },
+  {
+   "code": "S2256",
+   "name": "Block - Hoa Leo Clematis",
+   "image": "inbrixx_S2256_6_6.png"
+  },
+  {
+   "code": "S2258",
+   "name": "Block - Hoa Hồng",
+   "image": "inbrixx_S2258_6_7.png"
+  },
+  {
+   "code": "S2254",
+   "name": "Block- Clover",
+   "image": "inbrixx_S2254_6_8.png"
+  },
+  {
+   "code": "JJ-01",
+   "name": "Nụ Hồng Xanh",
+   "image": "inbrixx_JJ-01_6_9.png"
+  },
+  {
+   "code": "JJ-02",
+   "name": "Nụ tulip Hồng",
+   "image": "inbrixx_JJ-02_6_10.png"
+  },
+  {
+   "code": "JJ-03",
+   "name": "Nụ Tulip Vàng",
+   "image": "inbrixx_JJ-03_6_11.png"
+  }
+ ]
+}

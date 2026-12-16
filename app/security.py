@@ -105,14 +105,20 @@ def add_header(response):
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(), payment=()"
+    # Trang nhận diện hoa cần chạy WebAssembly và tải mô hình/thư viện từ CDN.
+    flower_id = request.endpoint == "flower_id"
+    wasm = " 'wasm-unsafe-eval'" if flower_id else ""
+    extra_connect = (
+        " https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co" if flower_id else ""
+    )
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
-        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+        f"script-src 'self' 'unsafe-inline'{wasm} https://cdn.jsdelivr.net; "
         "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; "
         "font-src 'self' https://fonts.gstatic.com data:; "
         "img-src 'self' data: blob: https://zalo.me; "
         "media-src 'self' blob:; "
-        "connect-src 'self'; "
+        f"connect-src 'self'{extra_connect}; "
         "frame-ancestors 'self';"
     )
 

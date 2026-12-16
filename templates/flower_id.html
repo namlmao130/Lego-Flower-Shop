@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Nhận diện hoa từ ảnh - Lego Flower{% endblock %}
+{% block meta_description %}Tải ảnh bó hoa Lego lên để biết tên và mã từng cành hoa có trong bó.{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='flower-id/flower-id.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="flower-id">
+    <div class="mb-3 text-center">
+        <h1 class="display-6 fw-bold page-heading">Nhận diện hoa trong bó</h1>
+        <p class="text-muted mb-0">Chọn hoặc chụp ảnh bó hoa, hệ thống sẽ đoán tên và mã từng cành.</p>
+    </div>
+
+    <div class="fid-panel">
+        <label class="btn btn-dark btn-lg w-100" for="fidFile">Chọn ảnh bó hoa</label>
+        <input type="file" id="fidFile" accept="image/*" class="visually-hidden">
+        <p class="small text-muted mt-2 mb-0">Ảnh được xử lý ngay trên máy của bạn, không gửi lên máy chủ. Lần đầu cần tải mô hình khoảng 25 MB.</p>
+        <div id="fidStatus" class="fid-status d-none" role="status" aria-live="polite">
+            <div class="d-flex justify-content-between small mb-1"><span id="fidStatusText">Đang chuẩn bị...</span><span id="fidPercent"></span></div>
+            <div class="progress" style="height: 8px"><div id="fidBar" class="progress-bar bg-success" style="width: 0%"></div></div>
+        </div>
+        <div id="fidError" class="alert alert-danger mt-3 d-none"></div>
+    </div>
+
+    <div id="fidResult" class="row g-3 mt-1 d-none">
+        <div class="col-12 col-lg-6">
+            <div class="fid-canvas-wrap"><canvas id="fidCanvas"></canvas></div>
+            <p class="small text-muted mt-2 mb-0">Khung đỏ: chắc chắn. Khung vàng: có thể. Chạm vào một dòng để xem vị trí cành đó.</p>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h5 mb-0">Kết quả <span id="fidCount" class="text-muted fw-normal"></span></h2>
+                <button type="button" id="fidCopy" class="btn btn-sm btn-outline-secondary">Sao chép danh sách</button>
+            </div>
+            <div id="fidSure"></div>
+            <h3 class="h6 text-muted mt-3" id="fidMaybeTitle">Có thể có</h3>
+            <div id="fidMaybe"></div>
+            <p class="small text-muted mt-3 mb-0">Kết quả là gợi ý từ ảnh, nên xem lại bằng mắt. Cành không có trong danh mục shop sẽ không được nhận ra.</p>
+        </div>
+    </div>
+</div>
+
+<script type="application/json" id="fidCatalog">{{ catalog|tojson }}</script>
+<script type="application/json" id="fidConfig">{{ {
+    "indexUrl": url_for('static', filename='flower-id/index.bin'),
+    "modelUrl": meta.model.url,
+    "ortModule": url_for('static', filename='vendor/ort/ort.wasm.min.mjs'),
+    "ortWorker": url_for('static', filename='vendor/ort/ort-wasm-simd-threaded.mjs'),
+    "ortWasm": meta.ort_wasm,
+    "thresholds": meta.thresholds,
+    "productUrl": url_for('product_detail', product_id=0),
+    "thumbUrl": thumb_url('__IMG__', 160),
+}|tojson }}</script>
+{% endblock %}
+
+{% block page_scripts %}
+<script type="module" src="{{ url_for('static', filename='flower-id/app.js') }}"></script>
+{% endblock %}
