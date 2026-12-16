@@ -5,6 +5,8 @@ const catalog = JSON.parse(document.getElementById('fidCatalog').textContent);
 const $ = (id) => document.getElementById(id);
 const MAX_SIDE = 1280;
 const CACHE = 'flower-id-v1';
+const SINGLE_KEY = 'flower-id-single-thread';
+const START_TIMEOUT_MS = 45000;
 
 let sessionPromise = null;
 let refsPromise = null;
@@ -61,10 +63,22 @@ async function getSession() {
     sessionPromise = (async () => {
       const ort = await import(cfg.ortModule);
       ort.env.wasm.wasmPaths = { mjs: new URL(cfg.ortWorker, location.href).href, wasm: cfg.ortWasm };
-      ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+      // Lần trước khởi động nhiều luồng bị treo -> lần này chạy 1 luồng (chậm hơn nhưng chắc chạy).
+      const single = localStorage.getItem(SINGLE_KEY) === '1';
+      ort.env.wasm.numThreads = self.crossOriginIsolated && !single ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
       const model = await fetchCached(cfg.modelUrl, 'mô hình');
       status('Đang khởi động mô hình...', null);
-      const session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+      let timer;
+      const stuck = new Promise((_, fail) => {
+        timer = setTimeout(() => {
+          if (!single) localStorage.setItem(SINGLE_KEY, '1');
+          fail(new Error('Mô hình khởi động quá lâu. Hãy tải lại trang (F5) rồi chọn ảnh lại.'));
+        }, START_TIMEOUT_MS);
+      });
+      const session = await Promise.race([
+        ort.InferenceSession.create(model, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }),
+        stuck,
+      ]).finally(() => clearTimeout(timer));
       return { ort, session };
     })();
     sessionPromise.catch(() => { sessionPromise = null; });

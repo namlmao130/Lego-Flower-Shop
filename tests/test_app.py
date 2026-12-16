@@ -227,6 +227,12 @@ class AppTests(unittest.TestCase):
         self.assertNotIn(
             "wasm-unsafe-eval", self.client.get("/").headers["Content-Security-Policy"]
         )
+        # Luồng phụ của onnxruntime chạy với header của chính file worker.
+        worker = self.client.get("/static/vendor/ort/ort-wasm-simd-threaded.mjs")
+        self.assertEqual(worker.status_code, 200)
+        self.assertEqual(worker.headers["Cross-Origin-Embedder-Policy"], "credentialless")
+        self.assertIn("'wasm-unsafe-eval'", worker.headers["Content-Security-Policy"])
+        worker.close()
 
     def test_admin_access_is_preserved(self):
         self.assertEqual(self.client.get("/admin/dashboard").status_code, 302)

@@ -105,8 +105,14 @@ def add_header(response):
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(), payment=()"
-    # Trang nhận diện hoa cần chạy WebAssembly và tải mô hình/thư viện từ CDN.
-    flower_id = request.endpoint == "flower_id"
+    # Trang nhận diện hoa cần chạy WebAssembly và tải thư viện từ CDN. Các luồng phụ (worker)
+    # của onnxruntime chạy file trong /static/vendor/ort/ với header riêng của file đó, nên file
+    # này cũng cần 'wasm-unsafe-eval' và COEP, nếu không trang treo ở bước khởi động mô hình.
+    ort_worker = request.path.startswith("/static/vendor/ort/")
+    flower_id = request.endpoint == "flower_id" or ort_worker
+    if ort_worker:
+        response.headers["Cross-Origin-Embedder-Policy"] = "credentialless"
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
     wasm = " 'wasm-unsafe-eval'" if flower_id else ""
     extra_connect = " https://cdn.jsdelivr.net" if flower_id else ""
     response.headers["Content-Security-Policy"] = (
